@@ -1,0 +1,15 @@
+# Oracle Database Free for STARS. Start it with:  docker compose up -d
+# It reads ORACLE_PWD from the .env file in this folder.
+services:
+  oracle:
+    image: container-registry.oracle.com/database/free:latest
+    container_name: stars-oracle
+    ports:
+      - "1521:1521"
+    environment:
+      ORACLE_PWD: ${ORACLE_PWD}
+    volumes:
+      - stars_oradata:/opt/oracle/oradata   # keeps the database when the container stops
+
+volumes:
+  stars_oradata:

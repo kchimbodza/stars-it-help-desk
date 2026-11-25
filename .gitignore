@@ -1,0 +1,11 @@
+# Secrets: never commit these
+.env
+setup-db.log
+
+# Installed packages (npm install puts them back)
+node_modules/
+
+# Editor and system files
+.DS_Store
+*.orig
+.vscode/

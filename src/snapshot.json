@@ -1,0 +1,1634 @@
+{
+ "taken_at": "2026-11-25T08:46:22.984Z",
+ "database_user": "kc",
+ "tables": {
+  "department": [
+   {
+    "dept_id": 10,
+    "dept_name": "Finance",
+    "cost_center": "CC-100",
+    "phone": "705-555-0110"
+   },
+   {
+    "dept_id": 20,
+    "dept_name": "Human Resources",
+    "cost_center": "CC-200",
+    "phone": "705-555-0120"
+   },
+   {
+    "dept_id": 30,
+    "dept_name": "Sales",
+    "cost_center": "CC-300",
+    "phone": "705-555-0130"
+   },
+   {
+    "dept_id": 40,
+    "dept_name": "Marketing",
+    "cost_center": "CC-400",
+    "phone": "705-555-0140"
+   },
+   {
+    "dept_id": 50,
+    "dept_name": "Operations",
+    "cost_center": "CC-500",
+    "phone": "705-555-0150"
+   },
+   {
+    "dept_id": 60,
+    "dept_name": "Legal",
+    "cost_center": "CC-600",
+    "phone": "705-555-0160"
+   },
+   {
+    "dept_id": 70,
+    "dept_name": "Customer Service",
+    "cost_center": "CC-700",
+    "phone": "705-555-0170"
+   },
+   {
+    "dept_id": 80,
+    "dept_name": "Information Technology",
+    "cost_center": "CC-800",
+    "phone": "705-555-0180"
+   },
+   {
+    "dept_id": 90,
+    "dept_name": "Procurement",
+    "cost_center": "CC-900",
+    "phone": "705-555-0190"
+   },
+   {
+    "dept_id": 100,
+    "dept_name": "Research and Development",
+    "cost_center": "CC-1000",
+    "phone": "705-555-0200"
+   }
+  ],
+  "support_team": [
+   {
+    "team_id": 1,
+    "team_name": "Service Desk",
+    "tier": 1,
+    "team_email": "servicedesk@starscorp.ca"
+   },
+   {
+    "team_id": 2,
+    "team_name": "Desktop Support",
+    "tier": 2,
+    "team_email": "desktop@starscorp.ca"
+   },
+   {
+    "team_id": 3,
+    "team_name": "Network Team",
+    "tier": 2,
+    "team_email": "network@starscorp.ca"
+   },
+   {
+    "team_id": 4,
+    "team_name": "Identity and Access",
+    "tier": 2,
+    "team_email": "access@starscorp.ca"
+   },
+   {
+    "team_id": 5,
+    "team_name": "Infrastructure",
+    "tier": 3,
+    "team_email": "infra@starscorp.ca"
+   }
+  ],
+  "vendor": [
+   {
+    "vendor_id": 201,
+    "vendor_name": "Dell",
+    "contact_name": "Sarah Quinn",
+    "contact_email": "sarah.quinn@dell-partner.ca",
+    "contact_phone": "1-800-555-0301",
+    "support_url": "https://www.dell.com/support"
+   },
+   {
+    "vendor_id": 202,
+    "vendor_name": "Lenovo",
+    "contact_name": "Tom Becker",
+    "contact_email": "tom.becker@lenovo-partner.ca",
+    "contact_phone": "1-800-555-0302",
+    "support_url": "https://support.lenovo.com"
+   },
+   {
+    "vendor_id": 203,
+    "vendor_name": "HP",
+    "contact_name": "Brian Cole",
+    "contact_email": "brian.cole@hp-partner.ca",
+    "contact_phone": "1-800-555-0203",
+    "support_url": "https://support.hp.com"
+   },
+   {
+    "vendor_id": 204,
+    "vendor_name": "Apple",
+    "contact_name": "Nicole Fraser",
+    "contact_email": "nicole.fraser@apple-partner.ca",
+    "contact_phone": "1-800-555-0204",
+    "support_url": "https://support.apple.com"
+   },
+   {
+    "vendor_id": 205,
+    "vendor_name": "Cisco",
+    "contact_name": "Victor Lam",
+    "contact_email": "victor.lam@cisco-partner.ca",
+    "contact_phone": "1-800-555-0205",
+    "support_url": "https://www.cisco.com/support"
+   },
+   {
+    "vendor_id": 206,
+    "vendor_name": "Logitech",
+    "contact_name": "Emma Dubois",
+    "contact_email": "emma.dubois@logi-partner.ca",
+    "contact_phone": "1-800-555-0206",
+    "support_url": "https://support.logi.com"
+   },
+   {
+    "vendor_id": 207,
+    "vendor_name": "Samsung",
+    "contact_name": "Jin Park",
+    "contact_email": "jin.park@samsung-partner.ca",
+    "contact_phone": "1-800-555-0207",
+    "support_url": "https://www.samsung.com/ca/support"
+   },
+   {
+    "vendor_id": 208,
+    "vendor_name": "Microsoft",
+    "contact_name": "Owen Price",
+    "contact_email": "owen.price@ms-partner.ca",
+    "contact_phone": "1-800-555-0208",
+    "support_url": "https://support.microsoft.com"
+   },
+   {
+    "vendor_id": 209,
+    "vendor_name": "Brother",
+    "contact_name": "Karen Mills",
+    "contact_email": "karen.mills@brother-partner.ca",
+    "contact_phone": "1-800-555-0209",
+    "support_url": "https://www.brother.ca/support"
+   },
+   {
+    "vendor_id": 210,
+    "vendor_name": "Jabra",
+    "contact_name": "Lars Nielsen",
+    "contact_email": "lars.nielsen@jabra-partner.ca",
+    "contact_phone": "1-800-555-0210",
+    "support_url": "https://www.jabra.com/support"
+   },
+   {
+    "vendor_id": 213,
+    "vendor_name": "Acer",
+    "contact_name": "Tina Brooks",
+    "contact_email": "tina.brooks@acer-partner.ca",
+    "contact_phone": "1-800-555-0303",
+    "support_url": null
+   }
+  ],
+  "asset_type": [
+   {
+    "asset_type_id": 1,
+    "type_name": "Laptop",
+    "expected_life_months": 48
+   },
+   {
+    "asset_type_id": 2,
+    "type_name": "Desktop",
+    "expected_life_months": 60
+   },
+   {
+    "asset_type_id": 3,
+    "type_name": "Monitor",
+    "expected_life_months": 72
+   },
+   {
+    "asset_type_id": 4,
+    "type_name": "Printer",
+    "expected_life_months": 60
+   },
+   {
+    "asset_type_id": 5,
+    "type_name": "Phone",
+    "expected_life_months": 36
+   },
+   {
+    "asset_type_id": 6,
+    "type_name": "Peripheral",
+    "expected_life_months": 36
+   }
+  ],
+  "category": [
+   {
+    "category_id": 1,
+    "team_id": 2,
+    "category_name": "Hardware",
+    "description": "Broken or faulty devices such as laptops, monitors and printers"
+   },
+   {
+    "category_id": 2,
+    "team_id": 1,
+    "category_name": "Software",
+    "description": "Problems installing or using applications"
+   },
+   {
+    "category_id": 3,
+    "team_id": 3,
+    "category_name": "Network",
+    "description": "Wi-Fi, VPN, cabling and phone line problems"
+   },
+   {
+    "category_id": 4,
+    "team_id": 4,
+    "category_name": "Access Request",
+    "description": "New accounts, password resets and permission changes"
+   },
+   {
+    "category_id": 5,
+    "team_id": 1,
+    "category_name": "Email",
+    "description": "Mailbox, calendar and shared mailbox problems"
+   }
+  ],
+  "priority": [
+   {
+    "priority_id": 1,
+    "priority_name": "Critical",
+    "response_hours": 1,
+    "resolution_hours": 4
+   },
+   {
+    "priority_id": 2,
+    "priority_name": "High",
+    "response_hours": 2,
+    "resolution_hours": 8
+   },
+   {
+    "priority_id": 3,
+    "priority_name": "Medium",
+    "response_hours": 4,
+    "resolution_hours": 24
+   },
+   {
+    "priority_id": 4,
+    "priority_name": "Low",
+    "response_hours": 8,
+    "resolution_hours": 72
+   },
+   {
+    "priority_id": 5,
+    "priority_name": "Planned",
+    "response_hours": 24,
+    "resolution_hours": 168
+   }
+  ],
+  "ticket_status": [
+   {
+    "status_id": 1,
+    "status_name": "Open",
+    "is_closed_state": "N",
+    "sort_order": 1
+   },
+   {
+    "status_id": 2,
+    "status_name": "In Progress",
+    "is_closed_state": "N",
+    "sort_order": 2
+   },
+   {
+    "status_id": 3,
+    "status_name": "Resolved",
+    "is_closed_state": "N",
+    "sort_order": 3
+   },
+   {
+    "status_id": 4,
+    "status_name": "Closed",
+    "is_closed_state": "Y",
+    "sort_order": 4
+   },
+   {
+    "status_id": 5,
+    "status_name": "Cancelled",
+    "is_closed_state": "Y",
+    "sort_order": 5
+   }
+  ],
+  "employee": [
+   {
+    "emp_id": 1001,
+    "dept_id": 10,
+    "first_name": "Aisha",
+    "last_name": "Khan",
+    "email": "aisha.khan@starscorp.ca",
+    "phone": "705-555-1001",
+    "job_title": "Financial Analyst",
+    "hire_date": "2021-03-15T04:00:00.000Z",
+    "is_active": "Y"
+   },
+   {
+    "emp_id": 1002,
+    "dept_id": 20,
+    "first_name": "Daniel",
+    "last_name": "Moreau",
+    "email": "daniel.moreau@starscorp.ca",
+    "phone": "705-555-1002",
+    "job_title": "HR Advisor",
+    "hire_date": "2019-08-01T04:00:00.000Z",
+    "is_active": "Y"
+   },
+   {
+    "emp_id": 1003,
+    "dept_id": 30,
+    "first_name": "Priya",
+    "last_name": "Nair",
+    "email": "priya.nair@starscorp.ca",
+    "phone": "705-555-1003",
+    "job_title": "Account Executive",
+    "hire_date": "2022-01-10T05:00:00.000Z",
+    "is_active": "Y"
+   },
+   {
+    "emp_id": 1004,
+    "dept_id": 40,
+    "first_name": "Lucas",
+    "last_name": "Silva",
+    "email": "lucas.silva@starscorp.ca",
+    "phone": "705-555-1004",
+    "job_title": "Content Specialist",
+    "hire_date": "2023-05-22T04:00:00.000Z",
+    "is_active": "Y"
+   },
+   {
+    "emp_id": 1005,
+    "dept_id": 50,
+    "first_name": "Grace",
+    "last_name": "Okafor",
+    "email": "grace.okafor@starscorp.ca",
+    "phone": "705-555-1005",
+    "job_title": "Operations Coordinator",
+    "hire_date": "2020-11-02T05:00:00.000Z",
+    "is_active": "Y"
+   },
+   {
+    "emp_id": 1006,
+    "dept_id": 60,
+    "first_name": "Ethan",
+    "last_name": "Clarke",
+    "email": "ethan.clarke@starscorp.ca",
+    "phone": "705-555-1006",
+    "job_title": "Legal Counsel",
+    "hire_date": "2018-04-16T04:00:00.000Z",
+    "is_active": "Y"
+   },
+   {
+    "emp_id": 1007,
+    "dept_id": 70,
+    "first_name": "Mei",
+    "last_name": "Lin",
+    "email": "mei.lin@starscorp.ca",
+    "phone": "705-555-1007",
+    "job_title": "Customer Support Agent",
+    "hire_date": "2024-02-05T05:00:00.000Z",
+    "is_active": "Y"
+   },
+   {
+    "emp_id": 1008,
+    "dept_id": 90,
+    "first_name": "Omar",
+    "last_name": "Haddad",
+    "email": "omar.haddad@starscorp.ca",
+    "phone": "705-555-1008",
+    "job_title": "Buyer",
+    "hire_date": "2021-09-13T04:00:00.000Z",
+    "is_active": "Y"
+   },
+   {
+    "emp_id": 1009,
+    "dept_id": 100,
+    "first_name": "Sofia",
+    "last_name": "Rossi",
+    "email": "sofia.rossi@starscorp.ca",
+    "phone": "705-555-1009",
+    "job_title": "Research Scientist",
+    "hire_date": "2022-07-18T04:00:00.000Z",
+    "is_active": "Y"
+   },
+   {
+    "emp_id": 1010,
+    "dept_id": 10,
+    "first_name": "Jacob",
+    "last_name": "Thompson",
+    "email": "jacob.thompson@starscorp.ca",
+    "phone": "705-555-1010",
+    "job_title": "Payroll Officer",
+    "hire_date": "2017-06-05T04:00:00.000Z",
+    "is_active": "N"
+   },
+   {
+    "emp_id": 1011,
+    "dept_id": 80,
+    "first_name": "Tendai",
+    "last_name": "Moyo",
+    "email": "tendai.moyo@starscorp.ca",
+    "phone": "705-555-1011",
+    "job_title": "Service Desk Manager",
+    "hire_date": "2016-02-01T05:00:00.000Z",
+    "is_active": "Y"
+   },
+   {
+    "emp_id": 1012,
+    "dept_id": 80,
+    "first_name": "Hannah",
+    "last_name": "Wright",
+    "email": "hannah.wright@starscorp.ca",
+    "phone": "705-555-1012",
+    "job_title": "IT Support Technician",
+    "hire_date": "2025-01-13T05:00:00.000Z",
+    "is_active": "Y"
+   },
+   {
+    "emp_id": 1013,
+    "dept_id": 80,
+    "first_name": "Ravi",
+    "last_name": "Patel",
+    "email": "ravi.patel@starscorp.ca",
+    "phone": "705-555-1013",
+    "job_title": "IT Support Analyst",
+    "hire_date": "2021-04-19T04:00:00.000Z",
+    "is_active": "Y"
+   },
+   {
+    "emp_id": 1014,
+    "dept_id": 80,
+    "first_name": "Chloe",
+    "last_name": "Martin",
+    "email": "chloe.martin@starscorp.ca",
+    "phone": "705-555-1014",
+    "job_title": "Senior Desktop Engineer",
+    "hire_date": "2018-10-08T04:00:00.000Z",
+    "is_active": "Y"
+   },
+   {
+    "emp_id": 1015,
+    "dept_id": 80,
+    "first_name": "Samuel",
+    "last_name": "Adeyemi",
+    "email": "samuel.adeyemi@starscorp.ca",
+    "phone": "705-555-1015",
+    "job_title": "Desktop Support Analyst",
+    "hire_date": "2022-03-28T04:00:00.000Z",
+    "is_active": "Y"
+   },
+   {
+    "emp_id": 1016,
+    "dept_id": 80,
+    "first_name": "Nadia",
+    "last_name": "Hussain",
+    "email": "nadia.hussain@starscorp.ca",
+    "phone": "705-555-1016",
+    "job_title": "Senior Network Engineer",
+    "hire_date": "2017-09-11T04:00:00.000Z",
+    "is_active": "Y"
+   },
+   {
+    "emp_id": 1017,
+    "dept_id": 80,
+    "first_name": "Kevin",
+    "last_name": "Tran",
+    "email": "kevin.tran@starscorp.ca",
+    "phone": "705-555-1017",
+    "job_title": "Network Technician",
+    "hire_date": "2024-06-03T04:00:00.000Z",
+    "is_active": "Y"
+   },
+   {
+    "emp_id": 1018,
+    "dept_id": 80,
+    "first_name": "Laura",
+    "last_name": "Bennett",
+    "email": "laura.bennett@starscorp.ca",
+    "phone": "705-555-1018",
+    "job_title": "Identity and Access Analyst",
+    "hire_date": "2020-05-25T04:00:00.000Z",
+    "is_active": "Y"
+   },
+   {
+    "emp_id": 1019,
+    "dept_id": 80,
+    "first_name": "Marcus",
+    "last_name": "Reid",
+    "email": "marcus.reid@starscorp.ca",
+    "phone": "705-555-1019",
+    "job_title": "Senior Systems Engineer",
+    "hire_date": "2016-11-14T05:00:00.000Z",
+    "is_active": "Y"
+   },
+   {
+    "emp_id": 1020,
+    "dept_id": 80,
+    "first_name": "Julia",
+    "last_name": "Novak",
+    "email": "julia.novak@starscorp.ca",
+    "phone": "705-555-1020",
+    "job_title": "Desktop Support Technician",
+    "hire_date": "2025-03-10T04:00:00.000Z",
+    "is_active": "Y"
+   },
+   {
+    "emp_id": 1021,
+    "dept_id": 80,
+    "first_name": "Kudzayi",
+    "last_name": "Chimbodza",
+    "email": "kudzayi.chimbodza@starscorp.ca",
+    "phone": null,
+    "job_title": "Service Desk Manager",
+    "hire_date": "2026-11-25T05:00:00.000Z",
+    "is_active": "Y"
+   }
+  ],
+  "technician": [
+   {
+    "tech_id": 501,
+    "emp_id": 1011,
+    "team_id": 1,
+    "tech_level": "Manager",
+    "max_open_tickets": 20,
+    "is_available": "Y"
+   },
+   {
+    "tech_id": 502,
+    "emp_id": 1012,
+    "team_id": 1,
+    "tech_level": "Junior",
+    "max_open_tickets": 10,
+    "is_available": "Y"
+   },
+   {
+    "tech_id": 503,
+    "emp_id": 1013,
+    "team_id": 1,
+    "tech_level": "Intermediate",
+    "max_open_tickets": 15,
+    "is_available": "Y"
+   },
+   {
+    "tech_id": 504,
+    "emp_id": 1014,
+    "team_id": 2,
+    "tech_level": "Senior",
+    "max_open_tickets": 15,
+    "is_available": "Y"
+   },
+   {
+    "tech_id": 505,
+    "emp_id": 1015,
+    "team_id": 2,
+    "tech_level": "Intermediate",
+    "max_open_tickets": 15,
+    "is_available": "Y"
+   },
+   {
+    "tech_id": 506,
+    "emp_id": 1016,
+    "team_id": 3,
+    "tech_level": "Senior",
+    "max_open_tickets": 15,
+    "is_available": "Y"
+   },
+   {
+    "tech_id": 507,
+    "emp_id": 1017,
+    "team_id": 3,
+    "tech_level": "Junior",
+    "max_open_tickets": 10,
+    "is_available": "Y"
+   },
+   {
+    "tech_id": 508,
+    "emp_id": 1018,
+    "team_id": 4,
+    "tech_level": "Intermediate",
+    "max_open_tickets": 15,
+    "is_available": "Y"
+   },
+   {
+    "tech_id": 509,
+    "emp_id": 1019,
+    "team_id": 5,
+    "tech_level": "Senior",
+    "max_open_tickets": 12,
+    "is_available": "Y"
+   },
+   {
+    "tech_id": 510,
+    "emp_id": 1020,
+    "team_id": 2,
+    "tech_level": "Junior",
+    "max_open_tickets": 10,
+    "is_available": "N"
+   },
+   {
+    "tech_id": 511,
+    "emp_id": 1021,
+    "team_id": 1,
+    "tech_level": "Manager",
+    "max_open_tickets": 20,
+    "is_available": "Y"
+   }
+  ],
+  "asset": [
+   {
+    "asset_id": 3001,
+    "asset_type_id": 1,
+    "vendor_id": 201,
+    "asset_tag": "STR-LT-0001",
+    "serial_no": "DL7450-8H2K1",
+    "model": "Latitude 7450",
+    "purchase_date": "2024-03-15T04:00:00.000Z",
+    "purchase_cost": 1849.99,
+    "warranty_end_date": "2027-03-15T04:00:00.000Z",
+    "asset_status": "Assigned"
+   },
+   {
+    "asset_id": 3002,
+    "asset_type_id": 1,
+    "vendor_id": 202,
+    "asset_tag": "STR-LT-0002",
+    "serial_no": "LNT14-5PQ88",
+    "model": "ThinkPad T14 Gen 5",
+    "purchase_date": "2023-09-01T04:00:00.000Z",
+    "purchase_cost": 1599,
+    "warranty_end_date": "2026-09-01T04:00:00.000Z",
+    "asset_status": "Assigned"
+   },
+   {
+    "asset_id": 3003,
+    "asset_type_id": 1,
+    "vendor_id": 204,
+    "asset_tag": "STR-LT-0003",
+    "serial_no": "APMBA-M3X21",
+    "model": "MacBook Air 13 M3",
+    "purchase_date": "2024-06-10T04:00:00.000Z",
+    "purchase_cost": 1499,
+    "warranty_end_date": "2025-06-10T04:00:00.000Z",
+    "asset_status": "Assigned"
+   },
+   {
+    "asset_id": 3004,
+    "asset_type_id": 2,
+    "vendor_id": 203,
+    "asset_tag": "STR-DT-0001",
+    "serial_no": "HPED-800G9-77",
+    "model": "EliteDesk 800 G9",
+    "purchase_date": "2023-01-20T05:00:00.000Z",
+    "purchase_cost": 1199,
+    "warranty_end_date": "2026-01-20T05:00:00.000Z",
+    "asset_status": "Assigned"
+   },
+   {
+    "asset_id": 3005,
+    "asset_type_id": 3,
+    "vendor_id": 201,
+    "asset_tag": "STR-MN-0001",
+    "serial_no": "DLP27-4KQE-05",
+    "model": "P2723QE 27-inch",
+    "purchase_date": "2024-03-15T04:00:00.000Z",
+    "purchase_cost": 529.99,
+    "warranty_end_date": "2027-03-15T04:00:00.000Z",
+    "asset_status": "Assigned"
+   },
+   {
+    "asset_id": 3006,
+    "asset_type_id": 3,
+    "vendor_id": 207,
+    "asset_tag": "STR-MN-0002",
+    "serial_no": "SMS8-32-9912",
+    "model": "ViewFinity S8 32-inch",
+    "purchase_date": "2023-11-05T04:00:00.000Z",
+    "purchase_cost": 649,
+    "warranty_end_date": "2026-11-05T05:00:00.000Z",
+    "asset_status": "Assigned"
+   },
+   {
+    "asset_id": 3007,
+    "asset_type_id": 4,
+    "vendor_id": 203,
+    "asset_tag": "STR-PR-0001",
+    "serial_no": "HPLJ4001-3381",
+    "model": "LaserJet Pro 4001dn",
+    "purchase_date": "2022-08-12T04:00:00.000Z",
+    "purchase_cost": 459,
+    "warranty_end_date": "2025-08-12T04:00:00.000Z",
+    "asset_status": "Assigned"
+   },
+   {
+    "asset_id": 3008,
+    "asset_type_id": 4,
+    "vendor_id": 209,
+    "asset_tag": "STR-PR-0002",
+    "serial_no": "BRHL5210-0457",
+    "model": "HL-L5210DW",
+    "purchase_date": "2024-10-01T04:00:00.000Z",
+    "purchase_cost": 389,
+    "warranty_end_date": "2026-10-01T04:00:00.000Z",
+    "asset_status": "In Repair"
+   },
+   {
+    "asset_id": 3009,
+    "asset_type_id": 5,
+    "vendor_id": 205,
+    "asset_tag": "STR-PH-0001",
+    "serial_no": "CS8845-22F1",
+    "model": "IP Phone 8845",
+    "purchase_date": "2022-02-14T05:00:00.000Z",
+    "purchase_cost": 499,
+    "warranty_end_date": "2025-02-14T05:00:00.000Z",
+    "asset_status": "Assigned"
+   },
+   {
+    "asset_id": 3010,
+    "asset_type_id": 6,
+    "vendor_id": 206,
+    "asset_tag": "STR-PE-0001",
+    "serial_no": "LGMXK-0087",
+    "model": "MX Keys Keyboard",
+    "purchase_date": "2025-01-08T05:00:00.000Z",
+    "purchase_cost": 139.99,
+    "warranty_end_date": "2026-01-08T05:00:00.000Z",
+    "asset_status": "In Stock"
+   },
+   {
+    "asset_id": 3011,
+    "asset_type_id": 6,
+    "vendor_id": 210,
+    "asset_tag": "STR-PE-0002",
+    "serial_no": "JBEV65-5520",
+    "model": "Evolve2 65 Headset",
+    "purchase_date": "2024-02-05T05:00:00.000Z",
+    "purchase_cost": 289,
+    "warranty_end_date": "2026-02-05T05:00:00.000Z",
+    "asset_status": "Assigned"
+   },
+   {
+    "asset_id": 3012,
+    "asset_type_id": 1,
+    "vendor_id": 202,
+    "asset_tag": "STR-LT-0004",
+    "serial_no": "LNX1C-9T001",
+    "model": "ThinkPad X1 Carbon Gen 7",
+    "purchase_date": "2019-05-20T04:00:00.000Z",
+    "purchase_cost": 2199,
+    "warranty_end_date": "2022-05-20T04:00:00.000Z",
+    "asset_status": "Retired"
+   }
+  ],
+  "asset_assignment": [
+   {
+    "assignment_id": 1,
+    "asset_id": 3002,
+    "emp_id": 1010,
+    "assigned_date": "2023-09-05T04:00:00.000Z",
+    "returned_date": "2025-06-30T04:00:00.000Z",
+    "condition_notes": "New laptop. Returned when employee left"
+   },
+   {
+    "assignment_id": 2,
+    "asset_id": 3012,
+    "emp_id": 1010,
+    "assigned_date": "2019-05-27T04:00:00.000Z",
+    "returned_date": "2023-09-05T04:00:00.000Z",
+    "condition_notes": "Replaced by newer model"
+   },
+   {
+    "assignment_id": 3,
+    "asset_id": 3001,
+    "emp_id": 1001,
+    "assigned_date": "2024-03-20T04:00:00.000Z",
+    "returned_date": null,
+    "condition_notes": "New, sealed box"
+   },
+   {
+    "assignment_id": 4,
+    "asset_id": 3002,
+    "emp_id": 1003,
+    "assigned_date": "2025-07-07T04:00:00.000Z",
+    "returned_date": null,
+    "condition_notes": "Re-imaged, small scratch on lid"
+   },
+   {
+    "assignment_id": 5,
+    "asset_id": 3003,
+    "emp_id": 1004,
+    "assigned_date": "2024-06-12T04:00:00.000Z",
+    "returned_date": null,
+    "condition_notes": "New"
+   },
+   {
+    "assignment_id": 6,
+    "asset_id": 3004,
+    "emp_id": 1005,
+    "assigned_date": "2023-01-25T05:00:00.000Z",
+    "returned_date": null,
+    "condition_notes": "New"
+   },
+   {
+    "assignment_id": 7,
+    "asset_id": 3005,
+    "emp_id": 1001,
+    "assigned_date": "2024-03-20T04:00:00.000Z",
+    "returned_date": null,
+    "condition_notes": "New"
+   },
+   {
+    "assignment_id": 8,
+    "asset_id": 3006,
+    "emp_id": 1009,
+    "assigned_date": "2023-11-10T05:00:00.000Z",
+    "returned_date": null,
+    "condition_notes": "New"
+   },
+   {
+    "assignment_id": 9,
+    "asset_id": 3007,
+    "emp_id": 1005,
+    "assigned_date": "2022-08-15T04:00:00.000Z",
+    "returned_date": null,
+    "condition_notes": "Shared printer, Operations floor"
+   },
+   {
+    "assignment_id": 10,
+    "asset_id": 3009,
+    "emp_id": 1007,
+    "assigned_date": "2024-02-06T05:00:00.000Z",
+    "returned_date": null,
+    "condition_notes": "Used, good condition"
+   },
+   {
+    "assignment_id": 11,
+    "asset_id": 3011,
+    "emp_id": 1007,
+    "assigned_date": "2024-02-06T05:00:00.000Z",
+    "returned_date": null,
+    "condition_notes": "New"
+   },
+   {
+    "assignment_id": 12,
+    "asset_id": 3010,
+    "emp_id": 1002,
+    "assigned_date": "2025-01-10T05:00:00.000Z",
+    "returned_date": "2025-10-15T04:00:00.000Z",
+    "condition_notes": "Returned, works fine"
+   },
+   {
+    "assignment_id": 13,
+    "asset_id": 3008,
+    "emp_id": 1006,
+    "assigned_date": "2024-10-03T04:00:00.000Z",
+    "returned_date": "2026-11-15T05:00:00.000Z",
+    "condition_notes": "Returned for vendor repair"
+   },
+   {
+    "assignment_id": 18,
+    "asset_id": 3010,
+    "emp_id": 1002,
+    "assigned_date": "2026-11-25T01:25:02.000Z",
+    "returned_date": "2026-11-25T01:25:02.000Z",
+    "condition_notes": "Returned, works fine"
+   }
+  ],
+  "ticket": [
+   {
+    "ticket_id": 5001,
+    "requester_emp_id": 1001,
+    "asset_id": 3001,
+    "category_id": 1,
+    "priority_id": 2,
+    "status_id": 4,
+    "title": "Laptop will not turn on",
+    "description": "Laptop does not power on even when plugged in. The charging light flashes orange.",
+    "original_ticket_id": null,
+    "channel": "Portal",
+    "created_at": "2026-10-30T23:09:20.894Z",
+    "due_at": "2026-10-31T07:09:20.894Z",
+    "closed_at": "2026-10-31T23:09:20.894Z"
+   },
+   {
+    "ticket_id": 5002,
+    "requester_emp_id": 1003,
+    "asset_id": 3002,
+    "category_id": 2,
+    "priority_id": 3,
+    "status_id": 4,
+    "title": "Excel crashes with large files",
+    "description": "Excel closes without warning when opening the monthly sales report (40 MB).",
+    "original_ticket_id": null,
+    "channel": "Email",
+    "created_at": "2026-11-01T16:09:20.901Z",
+    "due_at": "2026-11-02T16:09:20.901Z",
+    "closed_at": "2026-11-03T08:09:20.901Z"
+   },
+   {
+    "ticket_id": 5003,
+    "requester_emp_id": 1007,
+    "asset_id": 3009,
+    "category_id": 3,
+    "priority_id": 2,
+    "status_id": 4,
+    "title": "Desk phone has no dial tone",
+    "description": "Desk phone shows \"Registering\" and there is no dial tone.",
+    "original_ticket_id": null,
+    "channel": "Walk-in",
+    "created_at": "2026-11-03T08:09:20.906Z",
+    "due_at": "2026-11-03T16:09:20.906Z",
+    "closed_at": "2026-11-04T04:09:20.906Z"
+   },
+   {
+    "ticket_id": 5004,
+    "requester_emp_id": 1010,
+    "asset_id": null,
+    "category_id": 4,
+    "priority_id": 2,
+    "status_id": 4,
+    "title": "Password reset for payroll system",
+    "description": "Locked out of the payroll system after the password expired. Payroll runs today.",
+    "original_ticket_id": null,
+    "channel": "Phone",
+    "created_at": "2026-11-05T00:09:20.912Z",
+    "due_at": "2026-11-05T08:09:20.912Z",
+    "closed_at": "2026-11-05T10:09:20.912Z"
+   },
+   {
+    "ticket_id": 5005,
+    "requester_emp_id": 1005,
+    "asset_id": 3007,
+    "category_id": 1,
+    "priority_id": 3,
+    "status_id": 4,
+    "title": "Printer jams on every job",
+    "description": "The Operations printer jams on almost every print job.",
+    "original_ticket_id": null,
+    "channel": "Portal",
+    "created_at": "2026-11-06T06:09:20.916Z",
+    "due_at": "2026-11-07T06:09:20.916Z",
+    "closed_at": "2026-11-07T12:09:20.916Z"
+   },
+   {
+    "ticket_id": 5006,
+    "requester_emp_id": 1009,
+    "asset_id": 3006,
+    "category_id": 1,
+    "priority_id": 4,
+    "status_id": 4,
+    "title": "Monitor flickers",
+    "description": "Monitor flickers every few minutes and sometimes goes black.",
+    "original_ticket_id": null,
+    "channel": "Portal",
+    "created_at": "2026-11-08T08:09:20.921Z",
+    "due_at": "2026-11-11T08:09:20.921Z",
+    "closed_at": "2026-11-12T12:09:20.921Z"
+   },
+   {
+    "ticket_id": 5007,
+    "requester_emp_id": 1004,
+    "asset_id": 3003,
+    "category_id": 2,
+    "priority_id": 3,
+    "status_id": 3,
+    "title": "Cannot install design software",
+    "description": "The installer asks for an admin password when installing the design app.",
+    "original_ticket_id": null,
+    "channel": "Portal",
+    "created_at": "2026-11-12T12:09:20.925Z",
+    "due_at": "2026-11-13T12:09:20.925Z",
+    "closed_at": null
+   },
+   {
+    "ticket_id": 5008,
+    "requester_emp_id": 1006,
+    "asset_id": 3008,
+    "category_id": 1,
+    "priority_id": 2,
+    "status_id": 3,
+    "title": "Printer shows error 50.4",
+    "description": "The Legal printer shows error 50.4 and will not print contracts.",
+    "original_ticket_id": null,
+    "channel": "Phone",
+    "created_at": "2026-11-14T04:09:20.929Z",
+    "due_at": "2026-11-14T12:09:20.929Z",
+    "closed_at": null
+   },
+   {
+    "ticket_id": 5009,
+    "requester_emp_id": 1001,
+    "asset_id": 3005,
+    "category_id": 1,
+    "priority_id": 3,
+    "status_id": 4,
+    "title": "Second monitor not detected",
+    "description": "Laptop does not detect the second monitor after docking.",
+    "original_ticket_id": null,
+    "channel": "Portal",
+    "created_at": "2026-11-16T16:09:20.935Z",
+    "due_at": "2026-11-17T16:09:20.935Z",
+    "closed_at": "2026-11-17T12:09:20.935Z"
+   },
+   {
+    "ticket_id": 5010,
+    "requester_emp_id": 1008,
+    "asset_id": null,
+    "category_id": 5,
+    "priority_id": 4,
+    "status_id": 4,
+    "title": "Shared mailbox missing",
+    "description": "The Procurement shared mailbox no longer shows in Outlook.",
+    "original_ticket_id": null,
+    "channel": "Email",
+    "created_at": "2026-11-18T18:09:20.940Z",
+    "due_at": "2026-11-21T18:09:20.940Z",
+    "closed_at": "2026-11-19T04:09:20.940Z"
+   },
+   {
+    "ticket_id": 5011,
+    "requester_emp_id": 1001,
+    "asset_id": 3001,
+    "category_id": 1,
+    "priority_id": 1,
+    "status_id": 2,
+    "title": "Laptop battery swelling again",
+    "description": "The new battery is swelling and the laptop case is lifting. Same laptop as ticket 5001.",
+    "original_ticket_id": 5001,
+    "channel": "Phone",
+    "created_at": "2026-11-24T22:09:20.945Z",
+    "due_at": "2026-11-25T02:09:20.945Z",
+    "closed_at": null
+   },
+   {
+    "ticket_id": 5012,
+    "requester_emp_id": 1003,
+    "asset_id": null,
+    "category_id": 3,
+    "priority_id": 2,
+    "status_id": 2,
+    "title": "VPN drops every few minutes",
+    "description": "VPN disconnects every 5 to 10 minutes when working from home.",
+    "original_ticket_id": null,
+    "channel": "Portal",
+    "created_at": "2026-11-24T17:09:20.949Z",
+    "due_at": "2026-11-25T01:09:20.949Z",
+    "closed_at": null
+   },
+   {
+    "ticket_id": 5013,
+    "requester_emp_id": 1007,
+    "asset_id": 3011,
+    "category_id": 1,
+    "priority_id": 3,
+    "status_id": 1,
+    "title": "Headset microphone not working",
+    "description": "Customers cannot hear me on calls. The headset microphone seems dead.",
+    "original_ticket_id": null,
+    "channel": "Portal",
+    "created_at": "2026-11-23T18:09:20.955Z",
+    "due_at": "2026-11-24T18:09:20.955Z",
+    "closed_at": null
+   },
+   {
+    "ticket_id": 5014,
+    "requester_emp_id": 1009,
+    "asset_id": null,
+    "category_id": 4,
+    "priority_id": 5,
+    "status_id": 1,
+    "title": "Access to research shared drive",
+    "description": "Please give me read and write access to the Research shared drive for the new project.",
+    "original_ticket_id": null,
+    "channel": "Portal",
+    "created_at": "2026-11-24T14:09:20.963Z",
+    "due_at": "2026-12-01T14:09:20.963Z",
+    "closed_at": null
+   },
+   {
+    "ticket_id": 5015,
+    "requester_emp_id": 1004,
+    "asset_id": null,
+    "category_id": 2,
+    "priority_id": 4,
+    "status_id": 5,
+    "title": "Request new font licence",
+    "description": "Need a licence for a new font family for the brand refresh.",
+    "original_ticket_id": null,
+    "channel": "Email",
+    "created_at": "2026-11-20T20:09:20.969Z",
+    "due_at": "2026-11-23T20:09:20.969Z",
+    "closed_at": "2026-11-20T22:09:20.969Z"
+   },
+   {
+    "ticket_id": 5016,
+    "requester_emp_id": 1002,
+    "asset_id": null,
+    "category_id": 2,
+    "priority_id": 3,
+    "status_id": 2,
+    "title": "Teams keeps signing me out",
+    "description": "Teams asks me to sign in again every hour.",
+    "original_ticket_id": null,
+    "channel": "Portal",
+    "created_at": "2026-11-25T01:05:58.206Z",
+    "due_at": "2026-11-26T01:05:58.206Z",
+    "closed_at": null
+   },
+   {
+    "ticket_id": 5017,
+    "requester_emp_id": 1005,
+    "asset_id": null,
+    "category_id": 3,
+    "priority_id": 1,
+    "status_id": 4,
+    "title": "Wi-Fi drops in warehouse",
+    "description": "Handheld scanners lose Wi-Fi in the north warehouse.",
+    "original_ticket_id": null,
+    "channel": "Phone",
+    "created_at": "2026-11-25T01:23:33.835Z",
+    "due_at": "2026-11-25T05:23:33.835Z",
+    "closed_at": "2026-11-25T01:23:33.853Z"
+   },
+   {
+    "ticket_id": 5018,
+    "requester_emp_id": 1005,
+    "asset_id": null,
+    "category_id": 3,
+    "priority_id": 1,
+    "status_id": 1,
+    "title": "Reopened: Wi-Fi drops in warehouse",
+    "description": "Wi-Fi dropped again at the loading dock.",
+    "original_ticket_id": 5017,
+    "channel": "Phone",
+    "created_at": "2026-11-25T01:23:33.861Z",
+    "due_at": "2026-11-25T05:23:33.861Z",
+    "closed_at": null
+   }
+  ],
+  "ticket_assignment": [
+   {
+    "assignment_id": 1,
+    "ticket_id": 5001,
+    "tech_id": 504,
+    "assigned_at": "2026-10-31T00:09:21.036Z",
+    "unassigned_at": null,
+    "assignment_note": "Hardware fault, sent to Desktop Support"
+   },
+   {
+    "assignment_id": 2,
+    "ticket_id": 5002,
+    "tech_id": 502,
+    "assigned_at": "2026-11-01T17:09:21.042Z",
+    "unassigned_at": "2026-11-01T20:09:21.042Z",
+    "assignment_note": "First line check"
+   },
+   {
+    "assignment_id": 3,
+    "ticket_id": 5002,
+    "tech_id": 503,
+    "assigned_at": "2026-11-01T20:09:21.046Z",
+    "unassigned_at": null,
+    "assignment_note": "Needs Office repair, escalated"
+   },
+   {
+    "assignment_id": 4,
+    "ticket_id": 5003,
+    "tech_id": 506,
+    "assigned_at": "2026-11-03T09:09:21.051Z",
+    "unassigned_at": null,
+    "assignment_note": "Phone line problem"
+   },
+   {
+    "assignment_id": 5,
+    "ticket_id": 5004,
+    "tech_id": 508,
+    "assigned_at": "2026-11-05T00:21:21.055Z",
+    "unassigned_at": null,
+    "assignment_note": "Urgent: payroll runs today"
+   },
+   {
+    "assignment_id": 6,
+    "ticket_id": 5005,
+    "tech_id": 505,
+    "assigned_at": "2026-11-06T07:09:21.060Z",
+    "unassigned_at": null,
+    "assignment_note": "Printer hardware"
+   },
+   {
+    "assignment_id": 7,
+    "ticket_id": 5006,
+    "tech_id": 510,
+    "assigned_at": "2026-11-08T09:09:21.065Z",
+    "unassigned_at": null,
+    "assignment_note": "Monitor check"
+   },
+   {
+    "assignment_id": 8,
+    "ticket_id": 5007,
+    "tech_id": 503,
+    "assigned_at": "2026-11-12T13:09:21.069Z",
+    "unassigned_at": null,
+    "assignment_note": "Software install"
+   },
+   {
+    "assignment_id": 9,
+    "ticket_id": 5008,
+    "tech_id": 504,
+    "assigned_at": "2026-11-14T05:09:21.073Z",
+    "unassigned_at": null,
+    "assignment_note": "Printer error, may need vendor"
+   },
+   {
+    "assignment_id": 10,
+    "ticket_id": 5009,
+    "tech_id": 505,
+    "assigned_at": "2026-11-16T17:09:21.077Z",
+    "unassigned_at": null,
+    "assignment_note": "Docking problem"
+   },
+   {
+    "assignment_id": 11,
+    "ticket_id": 5010,
+    "tech_id": 502,
+    "assigned_at": "2026-11-18T19:09:21.083Z",
+    "unassigned_at": null,
+    "assignment_note": "Mailbox permissions"
+   },
+   {
+    "assignment_id": 12,
+    "ticket_id": 5011,
+    "tech_id": 504,
+    "assigned_at": "2026-11-24T22:15:21.089Z",
+    "unassigned_at": null,
+    "assignment_note": "Same technician as original ticket 5001"
+   },
+   {
+    "assignment_id": 13,
+    "ticket_id": 5012,
+    "tech_id": 507,
+    "assigned_at": "2026-11-24T17:15:21.094Z",
+    "unassigned_at": "2026-11-24T18:09:21.094Z",
+    "assignment_note": "First network check"
+   },
+   {
+    "assignment_id": 14,
+    "ticket_id": 5012,
+    "tech_id": 506,
+    "assigned_at": "2026-11-24T18:09:21.099Z",
+    "unassigned_at": null,
+    "assignment_note": "Needs senior network skills"
+   },
+   {
+    "assignment_id": 15,
+    "ticket_id": 5013,
+    "tech_id": 502,
+    "assigned_at": "2026-11-23T19:09:21.104Z",
+    "unassigned_at": null,
+    "assignment_note": "Headset check"
+   },
+   {
+    "assignment_id": 16,
+    "ticket_id": 5016,
+    "tech_id": 503,
+    "assigned_at": "2026-11-25T01:15:38.484Z",
+    "unassigned_at": null,
+    "assignment_note": "Teams sign-in problem"
+   },
+   {
+    "assignment_id": 17,
+    "ticket_id": 5017,
+    "tech_id": 506,
+    "assigned_at": "2026-11-25T01:23:33.836Z",
+    "unassigned_at": null,
+    "assignment_note": "Wi-Fi coverage problem"
+   }
+  ],
+  "ticket_update": [
+   {
+    "update_id": 1,
+    "ticket_id": 5001,
+    "tech_id": 504,
+    "update_type": "Status",
+    "old_value": "Open",
+    "new_value": "In Progress",
+    "update_text": "Started work on the laptop.",
+    "is_internal": "N",
+    "created_at": "2026-10-31T01:09:21.115Z"
+   },
+   {
+    "update_id": 2,
+    "ticket_id": 5001,
+    "tech_id": 504,
+    "update_type": "Note",
+    "old_value": null,
+    "new_value": null,
+    "update_text": "Battery is swollen. Replaced it with a new battery.",
+    "is_internal": "N",
+    "created_at": "2026-10-31T03:09:21.121Z"
+   },
+   {
+    "update_id": 3,
+    "ticket_id": 5001,
+    "tech_id": 504,
+    "update_type": "Status",
+    "old_value": "In Progress",
+    "new_value": "Resolved",
+    "update_text": "Laptop powers on with the new battery.",
+    "is_internal": "N",
+    "created_at": "2026-10-31T04:09:21.125Z"
+   },
+   {
+    "update_id": 4,
+    "ticket_id": 5001,
+    "tech_id": 501,
+    "update_type": "Status",
+    "old_value": "Resolved",
+    "new_value": "Closed",
+    "update_text": "User confirmed the fix.",
+    "is_internal": "N",
+    "created_at": "2026-10-31T23:09:21.129Z"
+   },
+   {
+    "update_id": 5,
+    "ticket_id": 5002,
+    "tech_id": 501,
+    "update_type": "Priority",
+    "old_value": "Low",
+    "new_value": "Medium",
+    "update_text": "User cannot finish month-end reports.",
+    "is_internal": "N",
+    "created_at": "2026-11-01T18:09:21.134Z"
+   },
+   {
+    "update_id": 6,
+    "ticket_id": 5002,
+    "tech_id": 503,
+    "update_type": "Note",
+    "old_value": null,
+    "new_value": null,
+    "update_text": "Office build is two years old. Plan to update.",
+    "is_internal": "Y",
+    "created_at": "2026-11-02T02:09:21.139Z"
+   },
+   {
+    "update_id": 7,
+    "ticket_id": 5006,
+    "tech_id": 510,
+    "update_type": "Note",
+    "old_value": null,
+    "new_value": null,
+    "update_text": "Waiting for a replacement display cable.",
+    "is_internal": "N",
+    "created_at": "2026-11-09T04:09:21.144Z"
+   },
+   {
+    "update_id": 8,
+    "ticket_id": 5008,
+    "tech_id": 504,
+    "update_type": "Note",
+    "old_value": null,
+    "new_value": null,
+    "update_text": "Opened repair case with Brother. Loan printer given.",
+    "is_internal": "Y",
+    "created_at": "2026-11-14T14:09:21.149Z"
+   },
+   {
+    "update_id": 9,
+    "ticket_id": 5011,
+    "tech_id": 501,
+    "update_type": "Priority",
+    "old_value": "High",
+    "new_value": "Critical",
+    "update_text": "A swollen battery is a safety risk.",
+    "is_internal": "N",
+    "created_at": "2026-11-24T22:12:21.153Z"
+   },
+   {
+    "update_id": 10,
+    "ticket_id": 5011,
+    "tech_id": 504,
+    "update_type": "Status",
+    "old_value": "Open",
+    "new_value": "In Progress",
+    "update_text": "Laptop powered off and collected from the user.",
+    "is_internal": "N",
+    "created_at": "2026-11-24T22:39:21.158Z"
+   },
+   {
+    "update_id": 11,
+    "ticket_id": 5012,
+    "tech_id": 507,
+    "update_type": "Status",
+    "old_value": "Open",
+    "new_value": "In Progress",
+    "update_text": "Checking VPN logs.",
+    "is_internal": "N",
+    "created_at": "2026-11-24T17:39:21.163Z"
+   },
+   {
+    "update_id": 12,
+    "ticket_id": 5012,
+    "tech_id": 501,
+    "update_type": "Note",
+    "old_value": null,
+    "new_value": null,
+    "update_text": "Reassigned to Nadia Hussain (senior network).",
+    "is_internal": "Y",
+    "created_at": "2026-11-24T18:09:21.168Z"
+   },
+   {
+    "update_id": 13,
+    "ticket_id": 5013,
+    "tech_id": 502,
+    "update_type": "Note",
+    "old_value": null,
+    "new_value": null,
+    "update_text": "Asked the user to try another USB port.",
+    "is_internal": "N",
+    "created_at": "2026-11-24T04:09:21.172Z"
+   },
+   {
+    "update_id": 14,
+    "ticket_id": 5015,
+    "tech_id": 501,
+    "update_type": "Status",
+    "old_value": "Open",
+    "new_value": "Cancelled",
+    "update_text": "User no longer needs the licence.",
+    "is_internal": "N",
+    "created_at": "2026-11-20T22:09:21.177Z"
+   },
+   {
+    "update_id": 15,
+    "ticket_id": 5010,
+    "tech_id": 502,
+    "update_type": "Status",
+    "old_value": "In Progress",
+    "new_value": "Resolved",
+    "update_text": "Mailbox permission added again.",
+    "is_internal": "N",
+    "created_at": "2026-11-19T00:09:21.181Z"
+   },
+   {
+    "update_id": 16,
+    "ticket_id": 5016,
+    "tech_id": 503,
+    "update_type": "Status",
+    "old_value": "Open",
+    "new_value": "In Progress",
+    "update_text": "Clearing saved sign-in data.",
+    "is_internal": "N",
+    "created_at": "2026-11-25T01:16:06.425Z"
+   },
+   {
+    "update_id": 17,
+    "ticket_id": 5017,
+    "tech_id": 501,
+    "update_type": "Priority",
+    "old_value": "High",
+    "new_value": "Critical",
+    "update_text": "Warehouse shipping has stopped.",
+    "is_internal": "N",
+    "created_at": "2026-11-25T01:23:33.847Z"
+   },
+   {
+    "update_id": 18,
+    "ticket_id": 5017,
+    "tech_id": 506,
+    "update_type": "Status",
+    "old_value": "Open",
+    "new_value": "In Progress",
+    "update_text": "Checking the access points.",
+    "is_internal": "N",
+    "created_at": "2026-11-25T01:23:33.849Z"
+   },
+   {
+    "update_id": 19,
+    "ticket_id": 5017,
+    "tech_id": 506,
+    "update_type": "Status",
+    "old_value": "In Progress",
+    "new_value": "Resolved",
+    "update_text": "Resolved: Replaced the failed access point in the north warehouse.",
+    "is_internal": "N",
+    "created_at": "2026-11-25T01:23:33.853Z"
+   },
+   {
+    "update_id": 20,
+    "ticket_id": 5017,
+    "tech_id": 501,
+    "update_type": "Status",
+    "old_value": "Resolved",
+    "new_value": "Closed",
+    "update_text": "Closed after the user confirmed the fix.",
+    "is_internal": "N",
+    "created_at": "2026-11-25T01:23:33.855Z"
+   }
+  ],
+  "resolution": [
+   {
+    "resolution_id": 1,
+    "ticket_id": 5001,
+    "tech_id": 504,
+    "resolution_code": "Replaced",
+    "root_cause": "Swollen battery",
+    "resolution_notes": "Replaced the laptop battery under warranty.",
+    "resolved_at": "2026-10-31T04:09:21.191Z"
+   },
+   {
+    "resolution_id": 2,
+    "ticket_id": 5002,
+    "tech_id": 503,
+    "resolution_code": "Fixed",
+    "root_cause": "Outdated Office build",
+    "resolution_notes": "Updated Office to the latest build and repaired the install.",
+    "resolved_at": "2026-11-02T22:09:21.196Z"
+   },
+   {
+    "resolution_id": 3,
+    "ticket_id": 5003,
+    "tech_id": 506,
+    "resolution_code": "Fixed",
+    "root_cause": "Faulty network cable",
+    "resolution_notes": "Replaced the patch cable between the phone and wall port.",
+    "resolved_at": "2026-11-03T14:09:21.200Z"
+   },
+   {
+    "resolution_id": 4,
+    "ticket_id": 5004,
+    "tech_id": 508,
+    "resolution_code": "Fixed",
+    "root_cause": "Password expired",
+    "resolution_notes": "Reset the password and turned on self-service reset.",
+    "resolved_at": "2026-11-05T01:09:21.205Z"
+   },
+   {
+    "resolution_id": 5,
+    "ticket_id": 5005,
+    "tech_id": 505,
+    "resolution_code": "Fixed",
+    "root_cause": "Worn pickup roller",
+    "resolution_notes": "Replaced the pickup roller and cleaned the paper path.",
+    "resolved_at": "2026-11-07T02:09:21.210Z"
+   },
+   {
+    "resolution_id": 6,
+    "ticket_id": 5006,
+    "tech_id": 510,
+    "resolution_code": "Replaced",
+    "root_cause": "Faulty display cable",
+    "resolution_notes": "Replaced the DisplayPort cable.",
+    "resolved_at": "2026-11-11T16:09:21.214Z"
+   },
+   {
+    "resolution_id": 7,
+    "ticket_id": 5007,
+    "tech_id": 503,
+    "resolution_code": "Workaround",
+    "root_cause": "Missing admin rights",
+    "resolution_notes": "Installed the app through the company software portal.",
+    "resolved_at": "2026-11-12T22:09:21.219Z"
+   },
+   {
+    "resolution_id": 8,
+    "ticket_id": 5008,
+    "tech_id": 504,
+    "resolution_code": "Workaround",
+    "root_cause": "Fuser unit failure",
+    "resolution_notes": "Sent the printer to the vendor for repair. Gave a loan printer.",
+    "resolved_at": "2026-11-14T16:09:21.224Z"
+   },
+   {
+    "resolution_id": 9,
+    "ticket_id": 5009,
+    "tech_id": 505,
+    "resolution_code": "Fixed",
+    "root_cause": "Faulty display cable",
+    "resolution_notes": "Replaced the USB-C display cable on the dock.",
+    "resolved_at": "2026-11-16T19:09:21.229Z"
+   },
+   {
+    "resolution_id": 10,
+    "ticket_id": 5010,
+    "tech_id": 502,
+    "resolution_code": "Fixed",
+    "root_cause": "Mailbox permission not applied",
+    "resolution_notes": "Added the user back to the shared mailbox group.",
+    "resolved_at": "2026-11-19T00:09:21.234Z"
+   },
+   {
+    "resolution_id": 11,
+    "ticket_id": 5017,
+    "tech_id": 506,
+    "resolution_code": "Fixed",
+    "root_cause": "Access point failure",
+    "resolution_notes": "Replaced the failed access point in the north warehouse.",
+    "resolved_at": "2026-11-25T01:23:33.850Z"
+   }
+  ]
+ }
+}
