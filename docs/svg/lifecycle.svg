@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 190" width="880" height="190" role="img" aria-label="Ticket status moves one step at a time: Open, In Progress, Resolved, Closed. Skipping a step is blocked by trigger trg_ticket_bu">
+<style>
+.bg{fill:#F6F7F8}.pill{fill:#FFFFFF;stroke:#E4E6EA}
+.ink{fill:#1E2227}.mute{fill:#626A75}
+.s{fill:none;stroke:#2F8A73;stroke-width:2;stroke-linecap:round}
+.r{fill:none;stroke:#C2453A;stroke-width:2;stroke-linecap:round}
+.t{fill:#2F8A73}.rf{fill:#C2453A}.rt{fill:#C2453A}
+.h{font:700 15px system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.b{font:500 13px system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.m{font:600 12.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.dot{animation:mv 7s ease-in-out infinite}
+.skip{stroke-dasharray:5 6;animation:d 2s linear infinite}
+.no{animation:p 2.4s ease-in-out infinite}
+@keyframes mv{0%,8%{transform:translateX(0)}25%,33%{transform:translateX(212px)}50%,58%{transform:translateX(424px)}75%,92%{transform:translateX(636px)}100%{transform:translateX(0)}}
+@keyframes d{to{stroke-dashoffset:-22}}
+@keyframes p{0%,100%{opacity:.35}50%{opacity:1}}
+@media (prefers-color-scheme:dark){.bg{fill:#171B20}.pill{fill:#22282F;stroke:#343B44}.ink{fill:#E8EAED}.mute{fill:#A3AAB4}.s{stroke:#7FD1B8}.t{fill:#7FD1B8}.r{stroke:#F08A80}.rf{fill:#F08A80}.rt{fill:#F08A80}}
+@media (prefers-reduced-motion:reduce){.dot,.skip,.no{animation:none}}
+</style>
+<rect class="bg" width="880" height="190" rx="18"/>
+<path class="r skip" d="M122 70C190 14 690 14 758 70"/>
+<g class="no"><circle class="rf" cx="440" cy="29" r="11"/><path d="M435 24l10 10M445 24l-10 10" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/></g>
+<text class="m rt" x="440" y="58" text-anchor="middle">trg_ticket_bu: no skipping (ORA-20002)</text>
+<path class="s" d="M178 100h96M390 100h96M602 100h96"/>
+<g class="s"><path d="M268 94l6 6-6 6M480 94l6 6-6 6M692 94l6 6-6 6"/></g>
+<rect class="pill" x="66" y="80" width="112" height="40" rx="20"/><text class="ink h" x="122" y="105" text-anchor="middle">Open</text>
+<rect class="pill" x="278" y="80" width="112" height="40" rx="20"/><text class="ink h" x="334" y="105" text-anchor="middle">In Progress</text>
+<rect class="pill" x="490" y="80" width="112" height="40" rx="20"/><text class="ink h" x="546" y="105" text-anchor="middle">Resolved</text>
+<rect class="pill" x="702" y="80" width="112" height="40" rx="20"/><text class="ink h" x="758" y="105" text-anchor="middle">Closed</text>
+<circle class="t dot" cx="122" cy="134" r="5"/>
+<text class="mute b" x="122" y="164" text-anchor="middle">pkg_ticket.create_ticket</text>
+<text class="mute b" x="334" y="164" text-anchor="middle">sp_assign_ticket</text>
+<text class="mute b" x="546" y="164" text-anchor="middle">pkg_ticket.resolve_ticket</text>
+<text class="mute b" x="758" y="164" text-anchor="middle">pkg_ticket.close_ticket</text>
+</svg>

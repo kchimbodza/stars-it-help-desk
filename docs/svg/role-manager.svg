@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 84" width="112" height="84" role="img" aria-label="Manager watching the dashboard">
+<style>
+.bg{fill:#E6F3EF}.s{fill:none;stroke:#2F8A73;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bar{fill:#2F8A73}.hot{fill:#E08A2E}
+.g1{animation:g 4s ease-in-out infinite;transform-origin:50% 100%;transform-box:fill-box}
+.g2{animation:g 4s ease-in-out .6s infinite;transform-origin:50% 100%;transform-box:fill-box}
+.g3{animation:g 4s ease-in-out 1.2s infinite;transform-origin:50% 100%;transform-box:fill-box}
+@keyframes g{0%,100%{transform:scaleY(.75)}50%{transform:scaleY(1)}}
+@media (prefers-color-scheme:dark){.bg{fill:#1D2E29}.s{stroke:#7FD1B8}.bar{fill:#7FD1B8}.hot{fill:#F2A65A}}
+@media (prefers-reduced-motion:reduce){.g1,.g2,.g3{animation:none}}
+</style>
+<rect class="bg" width="112" height="84" rx="10"/>
+<path class="s" d="M24 18v46h66"/>
+<rect class="bar g1" x="34" y="44" width="10" height="20" rx="2"/>
+<rect class="hot g2" x="52" y="30" width="10" height="34" rx="2"/>
+<rect class="bar g3" x="70" y="38" width="10" height="26" rx="2"/>
+</svg>

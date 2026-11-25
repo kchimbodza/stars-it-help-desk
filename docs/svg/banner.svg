@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 200" width="880" height="200" role="img" aria-label="STARS help desk: browser, Node.js server and Oracle database connected">
+<style>
+.bg{fill:#EEF0F2}.card{fill:#FFFFFF}
+.ink{fill:#1E2227}.mute{fill:#626A75}
+.s{fill:none;stroke:#2F8A73;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.o{fill:none;stroke:#E08A2E;stroke-width:2;stroke-linecap:round}
+.t{fill:#2F8A73}.or{fill:#E08A2E}
+.lbl{font:600 13px system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.title{font:800 40px system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:-1px}
+.title.light{font-weight:400}
+.sub{font:500 17px system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.flow{stroke-dasharray:5 6;animation:d 1.8s linear infinite}
+.back{stroke-dasharray:5 6;animation:d 1.8s linear infinite reverse}
+.pulse{animation:p 3s ease-in-out infinite}
+.pulse2{animation:p 3s ease-in-out 1.5s infinite}
+@keyframes d{to{stroke-dashoffset:-22}}
+@keyframes p{0%,100%{opacity:.3}50%{opacity:1}}
+@media (prefers-color-scheme:dark){.bg{fill:#171B20}.card{fill:#22282F}.ink{fill:#E8EAED}.mute{fill:#A3AAB4}.s{stroke:#7FD1B8}.t{fill:#7FD1B8}.o{stroke:#F2A65A}.or{fill:#F2A65A}}
+@media (prefers-reduced-motion:reduce){.flow,.back,.pulse,.pulse2{animation:none}}
+</style>
+<rect class="bg" width="880" height="200" rx="22"/>
+<g transform="translate(40 52)">
+<g class="s" stroke-width="2.6"><circle cx="8" cy="36" r="6"/><circle cx="36" cy="8" r="6"/><path d="M12.5 31.5 31.5 12.5"/></g>
+<text class="ink title" x="58" y="36">stars</text><text class="mute title light" x="160" y="36">desk</text>
+<text class="mute sub" x="0" y="78">IT help desk where every business rule runs in Oracle</text>
+<text class="mute sub" x="0" y="104" font-size="14">Tables · views · triggers · PL/SQL · React · Node.js</text>
+</g>
+<g transform="translate(520 36)">
+<rect class="card" x="0" y="34" width="84" height="64" rx="12"/>
+<rect class="s" x="16" y="48" width="52" height="34" rx="4"/><path class="s" d="M16 56h52"/><circle class="t pulse" cx="22" cy="52" r="1.6"/>
+<text class="mute lbl" x="42" y="118" text-anchor="middle">React</text>
+<rect class="card" x="128" y="34" width="84" height="64" rx="12"/>
+<g class="s"><rect x="148" y="46" width="44" height="14" rx="3"/><rect x="148" y="66" width="44" height="14" rx="3"/></g>
+<circle class="t pulse2" cx="184" cy="53" r="1.8"/><circle class="t pulse" cx="184" cy="73" r="1.8"/>
+<text class="mute lbl" x="170" y="118" text-anchor="middle">Node.js</text>
+<rect class="card" x="256" y="34" width="84" height="64" rx="12"/>
+<g class="s"><ellipse cx="298" cy="48" rx="20" ry="6"/><path d="M278 48v30c0 3.3 9 6 20 6s20-2.7 20-6V48M278 63c0 3.3 9 6 20 6s20-2.7 20-6"/></g>
+<text class="mute lbl" x="298" y="118" text-anchor="middle">Oracle</text>
+<path class="s flow" d="M88 58h36M216 58h36"/>
+<path class="o back" d="M88 76h36M216 76h36"/>
+<text class="mute lbl" x="170" y="14" text-anchor="middle" font-size="12">calls views and packages</text>
+<text class="mute lbl" x="170" y="150" text-anchor="middle" font-size="12" fill-opacity=".9">rows back, or Oracle's own ORA-20xxx rule message</text>
+</g>
+</svg>

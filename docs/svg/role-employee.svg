@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 84" width="112" height="84" role="img" aria-label="Employee raising a ticket">
+<style>
+.bg{fill:#E6F3EF}.s{fill:none;stroke:#2F8A73;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.f{fill:#E08A2E}
+.pulse{animation:p 3s ease-in-out infinite}
+@keyframes p{0%,100%{opacity:.3;transform:scale(.85)}50%{opacity:1;transform:scale(1)}}
+@media (prefers-color-scheme:dark){.bg{fill:#1D2E29}.s{stroke:#7FD1B8}.f{fill:#F2A65A}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+</style>
+<rect class="bg" width="112" height="84" rx="10"/>
+<g class="s"><circle cx="40" cy="30" r="9"/><path d="M22 66c2-11 9-17 18-17s16 6 18 17"/>
+<path d="M64 18h30a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H76l-7 6v-6h-5a4 4 0 0 1-4-4V22a4 4 0 0 1 4-4z"/></g>
+<g class="pulse" style="transform-origin:79px 30px"><path class="s" d="M79 24v12M73 30h12" stroke-width="2.2"/></g>
+<circle class="f pulse" cx="96" cy="16" r="3" style="transform-origin:96px 16px"/>
+</svg>

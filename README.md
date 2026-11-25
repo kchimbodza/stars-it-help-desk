@@ -1,5 +1,7 @@
 # STARS help desk
 
+<p align="center"><img src="docs/svg/banner.svg" width="880" alt="STARS help desk: React, Node.js and Oracle connected"></p>
+
 **Service Ticket and Asset Resolution System.** DAMG 6210 Data Management and Database Design, Fall 2026, Group 1, Northeastern University Toronto.
 
 STARS is an IT help desk. Employees raise tickets. Technicians fix them. A manager watches the service level and manages people and devices.
@@ -19,11 +21,11 @@ The demo shows: sign in, the manager dashboard, tickets, People (search, edit, a
 
 ## What each role can do
 
-| Role | Screens | What they do |
-|---|---|---|
-| **Employee** | Raise a ticket, My tickets, My devices | Report a problem, follow it, reopen a fixed ticket |
-| **Technician** | My queue, Assets | Take a ticket, start work, record the fix, close it, hand out or take back devices |
-| **Manager** | Dashboard, Tickets, Assets, People | See the service level, assign technicians, add, edit and delete people and devices |
+| | Role | Screens | What they do |
+|---|---|---|---|
+| <img src="docs/svg/role-employee.svg" width="72" alt=""> | **Employee** | Raise a ticket, My tickets, My devices | Report a problem, follow it, reopen a fixed ticket |
+| <img src="docs/svg/role-technician.svg" width="72" alt=""> | **Technician** | My queue, Assets | Take a ticket, start work, record the fix, close it, hand out or take back devices |
+| <img src="docs/svg/role-manager.svg" width="72" alt=""> | **Manager** | Dashboard, Tickets, Assets, People | See the service level, assign technicians, add, edit and delete people and devices |
 
 Sign in with a work email. Your role comes from the database:
 the technician with level *Manager* is a manager, other technicians are technicians, and everyone else is an employee.
@@ -42,9 +44,7 @@ All 13 screenshots are in [docs/screenshots](docs/screenshots).
 
 ## How it fits together
 
-```
-Browser (React)  ->  server.js (Node.js + Express + node-oracledb)  ->  Oracle views, packages and procedures
-```
+<p align="center"><img src="docs/svg/architecture.svg" width="880" alt="Browser calls server.js, which runs Oracle views and packages. Rows or rule messages come back."></p>
 
 When a rule blocks an action, Oracle raises an error such as `ORA-20002`. The app shows that message as it is.
 If Oracle is not running, the app uses a copy of our data (`src/snapshot.json`) and the same rules written in JavaScript, so the demo still works.
@@ -61,6 +61,12 @@ If Oracle is not running, the app uses a copy of our data (`src/snapshot.json`) 
 | Hand out or return a device | `pkg_asset.assign_asset`, `return_asset` |
 | Add, edit, switch off, delete a person | `pkg_staff` (script 07) |
 | Add, edit, delete a device | `pkg_asset_admin` (script 09) |
+
+## A ticket's life, guarded by Oracle
+
+<p align="center"><img src="docs/svg/lifecycle.svg" width="880" alt="Open, In Progress, Resolved, Closed. Skipping a step is blocked by trigger trg_ticket_bu."></p>
+
+A ticket moves one step at a time. If anyone tries to skip a step, the trigger `trg_ticket_bu` stops it with `ORA-20002`, whether the change comes from the app or from SQL Developer.
 
 ## The SQL scripts
 

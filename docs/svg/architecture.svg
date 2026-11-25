@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 250" width="880" height="250" role="img" aria-label="Browser calls server.js, which runs Oracle views and packages; rows or rule errors come back">
+<style>
+.bg{fill:#F6F7F8}.card{fill:#FFFFFF;stroke:#E4E6EA}
+.ink{fill:#1E2227}.mute{fill:#626A75}
+.s{fill:none;stroke:#2F8A73;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.o{fill:none;stroke:#E08A2E;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.t{fill:#2F8A73}.or{fill:#E08A2E}
+.h{font:700 17px system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.b{font:500 13.5px system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.m{font:500 12.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.flow{stroke-dasharray:6 7;animation:d 2s linear infinite}
+.back{stroke-dasharray:6 7;animation:d 2s linear infinite reverse}
+.pulse{animation:p 3.2s ease-in-out infinite}
+@keyframes d{to{stroke-dashoffset:-26}}
+@keyframes p{0%,100%{opacity:.35}50%{opacity:1}}
+@media (prefers-color-scheme:dark){.bg{fill:#171B20}.card{fill:#22282F;stroke:#343B44}.ink{fill:#E8EAED}.mute{fill:#A3AAB4}.s{stroke:#7FD1B8}.t{fill:#7FD1B8}.o{stroke:#F2A65A}.or{fill:#F2A65A}}
+@media (prefers-reduced-motion:reduce){.flow,.back,.pulse{animation:none}}
+</style>
+<rect class="bg" width="880" height="250" rx="18"/>
+<rect class="card" x="24" y="34" width="220" height="150" rx="16"/>
+<text class="ink h" x="44" y="66">Browser</text>
+<text class="mute b" x="44" y="92">React screens for</text>
+<text class="mute b" x="44" y="112">Employee, Technician</text>
+<text class="mute b" x="44" y="132">and Manager</text>
+<circle class="t pulse" cx="222" cy="58" r="4"/>
+<rect class="card" x="330" y="34" width="220" height="150" rx="16"/>
+<text class="ink h" x="350" y="66">server.js</text>
+<text class="mute b" x="350" y="92">Node.js + Express</text>
+<text class="mute b" x="350" y="112">node-oracledb pool</text>
+<text class="mute b" x="350" y="132">No business rules here</text>
+<rect class="card" x="636" y="34" width="220" height="150" rx="16"/>
+<text class="ink h" x="656" y="66">Oracle</text>
+<text class="mute m" x="656" y="92">views  vw_*</text>
+<text class="mute m" x="656" y="112">packages  pkg_*</text>
+<text class="mute m" x="656" y="132">triggers  trg_*</text>
+<text class="mute m" x="656" y="152">constraints</text>
+<g class="s"><ellipse cx="822" cy="62" rx="14" ry="4.5"/><path d="M808 62v20c0 2.5 6.3 4.5 14 4.5s14-2 14-4.5V62"/></g>
+<path class="s flow" d="M250 92h74M556 92h74"/><path class="s" d="M318 86l6 6-6 6M624 86l6 6-6 6"/>
+<path class="o back" d="M250 128h74M556 128h74"/><path class="o" d="M256 122l-6 6 6 6M562 122l-6 6 6 6"/>
+<text class="mute b" x="440" y="214" text-anchor="middle"><tspan class="t" font-weight="700">teal</tspan> = requests and data   ·   <tspan class="or" font-weight="700">orange</tspan> = rows back, or a rule message such as ORA-20002</text>
+</svg>
