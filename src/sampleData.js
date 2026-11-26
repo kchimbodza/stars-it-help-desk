@@ -956,4 +956,151 @@ export const sampleDatabase = {
     if (notes) holder.condition_notes = notes;
     findAsset(assetId).asset_status = "In Stock"; // the trigger does this in Oracle
   },
+
+  // ---------- Backups (script 10: pkg_backup) ----------
+  // In the copy there is no Data Pump, so a "backup" is a pretend file whose size is the size of the data.
+  // The rules (R25 to R29) are the same as in Oracle.
+
+  // The history, the schedule, and when the pretend scheduler job runs next.
+  backups() {
+    const history = backupLog.slice().reverse().map(({ savedTables, ...row }) => ({
+      ...row,
+      requested_by_name: technicianName(row.requested_by) || "Scheduler",
+      seconds_taken: row.finished_at ? Math.round((row.finished_at - row.started_at) / 1000) : null,
+    }));
+    const job = backupSettings.frequency === "Off" ? null : { state: "SCHEDULED", next_run_at: nextBackupRun() };
+    return { history, settings: { ...backupSettings }, job };
+  },
+
+  // pkg_backup.run_backup: takes about 3 seconds here.
+  // Errors: ORA-20501 (a backup is already running).
+  async runBackup(techId) {
+    const row = startBackup("Manual", techId);
+    await new Promise((resolve) => setTimeout(resolve, 3000));
+    finishBackup(row);
+    return row.backup_id;
+  },
+
+  // pkg_backup.set_schedule
+  // Errors: ORA-20502 (keep 1 to 30), ORA-20503 (bad schedule).
+  saveBackupSchedule(settings) {
+    const keep = Number(settings.keep_count);
+    const hour = Number(settings.run_hour);
+    const day = settings.frequency === "Weekly" ? String(settings.run_day || "").toUpperCase() : null;
+    if (!(keep >= 1 && keep <= 30)) throw oracleError(20502, "Keep between 1 and 30 backups.");
+    if (!["Off", "Daily", "Weekly"].includes(settings.frequency) || !(hour >= 0 && hour <= 23)) {
+      throw oracleError(20503, "A schedule is Off, Daily or Weekly, at an hour from 0 to 23.");
+    }
+    if (settings.frequency === "Weekly" && !WEEK_DAYS.includes(day)) {
+      throw oracleError(20503, "A weekly backup needs a day, for example SUN.");
+    }
+    Object.assign(backupSettings, { frequency: settings.frequency, run_day: day, run_hour: hour, keep_count: keep,
+      time_zone: settings.time_zone || "UTC" });
+    removeOldBackups();
+  },
+
+  // pkg_backup.restore_backup: puts every table back as it was in that backup. Takes about 3 seconds here.
+  // Errors: ORA-20506 (not a Done backup), ORA-20501 (something is already running).
+  async restoreBackup(backupId, techId) {
+    const source = backupLog.find((row) => row.backup_id === backupId);
+    if (!source) throw oracleError(20506, "Backup " + backupId + " not found.");
+    if (source.backup_type === "Restore") throw oracleError(20506, "Row " + backupId + " is a restore, not a backup. Choose a backup to restore.");
+    if (source.status !== "Done") {
+      throw oracleError(20506, "Backup " + backupId + " cannot be restored: its status is " + source.status + ". Only a Done backup still has its file.");
+    }
+    const row = startBackup("Restore", techId);
+    row.restored_from = backupId;
+    row.file_name = source.file_name;
+    row.row_summary = "Before: " + countSummary();
+    await new Promise((resolve) => setTimeout(resolve, 3000));
+    for (const [name, table] of Object.entries(backupTables())) {
+      table.splice(0, table.length, ...structuredClone(source.savedTables[name]));
+    }
+    row.finished_at = nowDate();
+    row.status = "Done";
+    row.message = "Restored backup #" + backupId + ". After: " + countSummary();
+    return row.backup_id;
+  },
+
+  // pkg_backup.run_job_now: the "scheduler" starts a backup in the background.
+  // Errors: ORA-20504 (no schedule yet).
+  runBackupJob() {
+    if (backupSettings.frequency === "Off") {
+      throw oracleError(20504, "There is no schedule yet. Choose Daily or Weekly and save it first.");
+    }
+    const row = startBackup("Scheduled", null);
+    setTimeout(() => finishBackup(row), 4000);
+  },
 };
+
+// ---------- Backup helpers for the copy ----------
+const WEEK_DAYS = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+const backupSettings = { frequency: "Off", run_day: null, run_hour: 2, time_zone: "UTC", keep_count: 7 };
+const backupLog = [];
+
+// The technician's full name, for "who asked for this backup".
+function technicianName(techId) {
+  const tech = technicians.find((t) => t.tech_id === techId);
+  const person = tech && findEmployee(tech.emp_id);
+  return person ? person.first_name + " " + person.last_name : null;
+}
+
+// Every table a backup holds (the copy's version of the STARS schema).
+function backupTables() {
+  return { departments, supportTeams, vendors, assetTypes, categories, priorities, statuses, employees,
+    technicians, assets, assetAssignments, tickets, ticketAssignments, ticketUpdates, resolutions };
+}
+
+// Example: "21 employees, 11 technicians, 12 assets, 18 tickets, 11 resolutions"
+function countSummary() {
+  return employees.length + " employees, " + technicians.length + " technicians, " + assets.length +
+    " assets, " + tickets.length + " tickets, " + resolutions.length + " resolutions";
+}
+
+// R25 / R31 and the "Running" row, like the first half of pkg_backup.run_backup.
+function startBackup(type, techId) {
+  if (backupLog.some((row) => row.status === "Running")) {
+    throw oracleError(20501, "A backup or restore is already running. Wait for it to finish, then try again.");
+  }
+  const id = backupLog.length + 1;
+  const stamp = nowDate().toISOString().slice(0, 19).replace(/[-:]/g, "").replace("T", "_");
+  const row = {
+    backup_id: id, backup_type: type, requested_by: techId, started_at: nowDate(), finished_at: null,
+    status: "Running", file_name: "stars_" + stamp + "_" + id + ".dmp", file_bytes: null,
+    row_summary: countSummary(), message: null, restored_from: null,
+  };
+  backupLog.push(row);
+  return row;
+}
+
+// The second half: mark it Done, then apply R28.
+function finishBackup(row) {
+  row.savedTables = structuredClone(backupTables()); // the pretend .dmp file
+  row.file_bytes = JSON.stringify(row.savedTables).length * 3; // roughly what a Data Pump file of this data weighs
+  row.finished_at = nowDate();
+  row.status = "Done";
+  row.message = "Data Pump export completed (pretend, in the copy)";
+  removeOldBackups();
+}
+
+// R28: only the newest keep_count backups keep their file.
+function removeOldBackups() {
+  const done = backupLog.filter((row) => row.status === "Done" && row.backup_type !== "Restore").reverse();
+  done.slice(backupSettings.keep_count).forEach((row) => {
+    row.status = "Removed";
+    row.savedTables = null; // the file is deleted
+    row.message = "File deleted: the keep count is " + backupSettings.keep_count;
+  });
+}
+
+// The next time the schedule will run, in this browser's time.
+function nextBackupRun() {
+  const next = new Date(nowDate());
+  next.setMinutes(0, 0, 0);
+  next.setHours(backupSettings.run_hour);
+  while (next <= nowDate() ||
+    (backupSettings.frequency === "Weekly" && WEEK_DAYS[next.getDay()] !== backupSettings.run_day)) {
+    next.setDate(next.getDate() + 1);
+  }
+  return next;
+}

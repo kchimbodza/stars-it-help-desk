@@ -8,12 +8,13 @@ import { RaiseTicket, MyTickets, MyDevices } from "./pages/EmployeePages.jsx";
 import { MyQueue, Assets } from "./pages/TechnicianPages.jsx";
 import { Dashboard, AllTickets } from "./pages/ManagerPages.jsx";
 import { People } from "./pages/PeoplePages.jsx";
+import { Backups } from "./pages/BackupPages.jsx";
 
 // Each role only gets the screens it needs.
 const SCREENS_FOR_ROLE = {
   Employee: ["Raise a ticket", "My tickets", "My devices"],
   Technician: ["My queue", "Assets"],
-  Manager: ["Dashboard", "Tickets", "Assets", "People"],
+  Manager: ["Dashboard", "Tickets", "Assets", "People", "Backups"],
 };
 
 // The big heading and the line under it, for each screen.
@@ -26,6 +27,7 @@ const SCREEN_HEADINGS = {
   "Dashboard": ["Help desk performance", ""],
   "Tickets": ["Tickets", "Every ticket, with its technician and SLA status."],
   "People": ["People", "Add staff and give them a role. Uses pkg_staff from script 07."],
+  "Backups": ["Backups", "Back up the STARS data now or on a schedule. Uses Oracle Data Pump and the scheduler (script 10)."],
 };
 
 // Our database has no password column, and we do not change the schema for the demo.
@@ -207,6 +209,7 @@ export default function App() {
             {screen === "Dashboard" && <Dashboard data={data} onOpenTicket={setOpenTicket} />}
             {screen === "Tickets" && <AllTickets data={data} onOpenTicket={setOpenTicket} />}
             {screen === "People" && <People data={data} runAction={runAction} myEmpId={employeeId} />}
+            {screen === "Backups" && <Backups runAction={runAction} technicianId={technicianId} />}
           </main>
         </div>
       </div>
@@ -311,6 +314,8 @@ const SCREEN_ICONS = {
   "Assets": DEVICE_ICON,
   "My devices": DEVICE_ICON,
   "People": <><circle cx="9" cy="8" r="3.2" /><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8" /><circle cx="17" cy="9" r="2.5" /><path d="M16.5 14.3c2.2.1 3.7 1.6 4.1 4.2" /></>,
+  // A database drum with a circular arrow: "backup"
+  "Backups": <><ellipse cx="11" cy="5.5" rx="6.5" ry="2.5" /><path d="M4.5 5.5v9c0 1.4 2.9 2.5 6.5 2.5M17.5 5.5v4M4.5 10c0 1.4 2.9 2.5 6.5 2.5" /><path d="M20.5 15.5a3.8 3.8 0 1 1-1.1-2.7M20.5 11.5v2.3h-2.3" /></>,
 };
 
 // The thin menu on the left: one icon button per screen, and Sign out at the bottom.

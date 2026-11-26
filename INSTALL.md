@@ -97,7 +97,7 @@ npm install
 npm run setup-db
 ```
 
-This creates the `kc` user, then runs our scripts `sql/G1_01` to `sql/G1_09` in order. It takes a few seconds. At the end you should see:
+This creates the `kc` user, then gives it the two backup permissions (`CREATE JOB`, and read/write on `DATA_PUMP_DIR`), then runs our scripts `sql/G1_01` to `sql/G1_10` in order. It takes a few seconds. At the end you should see:
 
 ```
 Row counts:
@@ -106,6 +106,7 @@ Row counts:
   asset:      12
   ticket:     18
   resolution: 11
+  backup job: none yet
 ```
 
 If your numbers match, the database is ready.
@@ -155,6 +156,8 @@ npm install
 npm run build
 ```
 
+If the update adds a new SQL script (for example `G1_10_Backup.sql`), also run `npm run setup-db`. It resets your STARS data to the sample data.
+
 ## Start again with clean data
 
 This deletes all STARS data in **your** database and loads the sample data again:
@@ -186,6 +189,8 @@ To also delete the database and free the disk space: `docker compose down -v`
 | `EADDRINUSE` on 3001 | Port 3001 is busy | Set `PORT=3002` in `.env`, then open http://localhost:3002 |
 | Port 1521 already in use | Another Oracle is running | Stop it, or change `"1521:1521"` to `"1522:1521"` in `docker-compose.yml` and `DB_CONNECT=localhost:1522/FREEPDB1` in `.env` |
 | `Cannot find module` | Packages missing | Run `npm install` |
+| Backups screen shows `ORA-01031` or `ORA-31626` | The `kc` user is missing the backup permissions | Run `npm run setup-db` again. It gives them |
+| Backups screen shows `ORA-00942` | Script 10 has not run on your database | Run `npm run setup-db` |
 | The badge says **Sample data** or **Copy of Oracle data** | The app cannot reach Oracle | Look at the terminal where `npm start` runs. It shows the Oracle error |
 
 Still stuck? Open an issue on GitHub with a screenshot of the terminal. Never share your `.env` file.

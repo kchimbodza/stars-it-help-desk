@@ -4,7 +4,7 @@
 //
 // What it does, in order:
 //   1. Connects as SYSTEM and creates the user in DB_USER (kc), if it is not there yet.
-//   2. Connects as that user and runs sql/G1_01 ... G1_09 in order.
+//   2. Connects as that user and runs sql/G1_01 ... G1_10 in order.
 //   3. Prints how many rows each main table has, so you can check it worked.
 //
 // It reads ORACLE_PWD, DB_USER, DB_PASSWORD and ORACLE_CONTAINER from the .env file.
@@ -34,7 +34,7 @@ if (/[@"\/]/.test(systemPassword + appPassword)) {
 
 // The SQL scripts, in the order they must run.
 const sqlFolder = path.join(__dirname, "..", "sql");
-const scripts = fs.readdirSync(sqlFolder).filter((name) => /^G1_0\d_.*\.sql$/.test(name)).sort();
+const scripts = fs.readdirSync(sqlFolder).filter((name) => /^G1_\d\d_.*\.sql$/.test(name)).sort();
 
 // Step 1: as SYSTEM, create the app user (skipped if it already exists).
 const createUser = `
@@ -52,6 +52,9 @@ BEGIN
   END IF;
 END;
 /
+-- Script 10 (backups) needs these two. Safe to run again.
+GRANT CREATE JOB TO ${appUser};
+GRANT READ, WRITE ON DIRECTORY DATA_PUMP_DIR TO ${appUser};
 `;
 
 // Step 3: count the rows in the main tables.
@@ -62,6 +65,7 @@ SELECT 'technician: ' || COUNT(*) FROM technician;
 SELECT 'asset:      ' || COUNT(*) FROM asset;
 SELECT 'ticket:     ' || COUNT(*) FROM ticket;
 SELECT 'resolution: ' || COUNT(*) FROM resolution;
+SELECT 'backup job: ' || NVL(MAX(state), 'none yet') FROM user_scheduler_jobs WHERE job_name = 'STARS_BACKUP_JOB';
 `;
 
 // Everything we send to SQL*Plus, as one long input.

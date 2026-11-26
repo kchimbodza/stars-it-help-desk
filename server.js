@@ -27,9 +27,16 @@ async function runQuery(sql, binds = {}) {
 }
 // Runs a PL/SQL block, for example a call to one of our packages.
 // Returns the OUT values (for example the new ticket number).
-async function runPlsql(block, binds = {}) {
+// After a restore, Oracle recompiles our packages. A connection that used the old version
+// gets ORA-04068 once ("existing state of packages has been discarded"). Then we simply try again.
+async function runPlsql(block, binds = {}, isRetry = false) {
   const conn = await pool.getConnection();
-  try { return (await conn.execute(block, binds)).outBinds; } finally { await conn.close(); }
+  try {
+    return (await conn.execute(block, binds)).outBinds;
+  } catch (error) {
+    if (!isRetry && /ORA-0406[18]/.test(String(error.message))) return runPlsql(block, binds, true);
+    throw error;
+  } finally { await conn.close(); }
 }
 // Show only the first line of an Oracle error, for example "ORA-20002: Ticket 5016: status cannot skip..."
 function firstLineOfError(error) {
@@ -63,7 +70,10 @@ app.get("/api/health", handle(async () => {
 // TICKET_ASSIGNMENT (the current technician) and RESOLUTION (the fix).
 app.get("/api/tickets", handle(() => runQuery(`
   SELECT v.*, t.requester_emp_id, t.description, t.channel, t.asset_id, t.closed_at, ty.type_name AS asset_type,
-         ta.tech_id, r.resolution_code, r.root_cause, r.resolution_notes
+         ta.tech_id, r.resolution_code, r.root_cause, r.resolution_notes,
+         -- Hours until the fix is due, using Oracle's clock (negative = overdue).
+         -- The same clock fn_sla_status uses, so "Due in" and "Overdue" always agree.
+         ROUND((CAST(v.due_at AS DATE) - SYSDATE) * 24, 1) AS hours_left
   FROM   vw_ticket_details v
   JOIN   ticket t ON t.ticket_id = v.ticket_id
   LEFT JOIN asset a ON a.asset_id = t.asset_id
@@ -230,6 +240,49 @@ app.post("/api/assets/:id/update", handle(async (req) => {
 // Delete a device with no history: pkg_asset_admin.delete_asset.
 app.post("/api/assets/:id/delete", handle(async (req) => {
   await runPlsql("BEGIN pkg_asset_admin.delete_asset(:id); END;", { id: toNumber(req.params.id) });
+  return { ok: true };
+}));
+
+// ---------- backups (script 10: pkg_backup) ----------
+// The backup history, the schedule, and when the scheduler job runs next.
+app.get("/api/backups", handle(async () => {
+  const history = await runQuery(`
+    SELECT b.backup_id, b.backup_type, b.started_at, b.finished_at, b.status, b.file_name, b.file_bytes,
+           b.row_summary, b.message, b.restored_from, CASE WHEN b.requested_by IS NULL THEN 'Scheduler' ELSE e.first_name || ' ' || e.last_name END AS requested_by_name,
+           ROUND((CAST(b.finished_at AS DATE) - CAST(b.started_at AS DATE)) * 86400) AS seconds_taken
+    FROM   backup_log b
+    LEFT JOIN technician tc ON tc.tech_id = b.requested_by
+    LEFT JOIN employee e ON e.emp_id = tc.emp_id
+    ORDER BY b.backup_id DESC`);
+  const [settings] = await runQuery("SELECT frequency, run_day, run_hour, time_zone, keep_count FROM backup_settings");
+  // The scheduler job (DBMS_SCHEDULER). No row means there is no schedule.
+  const [job] = await runQuery(`
+    SELECT state, repeat_interval, next_run_date AS next_run_at, last_start_date AS last_run_at
+    FROM   user_scheduler_jobs WHERE job_name = 'STARS_BACKUP_JOB'`);
+  return { history, settings, job: job || null };
+}));
+// Back up now: pkg_backup.run_backup. Waits until Data Pump finishes (about 15 seconds).
+app.post("/api/backups/run", handle(async (req) => {
+  const out = await runPlsql("BEGIN :id := pkg_backup.run_backup('Manual', :tech); END;", {
+    id: { dir: oracledb.BIND_OUT, type: oracledb.NUMBER }, tech: toNumber(req.body.tech_id) });
+  return { backup_id: out.id };
+}));
+// Save the schedule and keep count: pkg_backup.set_schedule (creates the DBMS_SCHEDULER job).
+app.post("/api/backups/schedule", handle(async (req) => {
+  const b = req.body;
+  await runPlsql("BEGIN pkg_backup.set_schedule(:freq, :day, :hour, :keep, :zone); END;", {
+    freq: b.frequency, day: b.run_day || null, hour: toNumber(b.run_hour), keep: toNumber(b.keep_count), zone: b.time_zone || null });
+  return { ok: true };
+}));
+// Restore every STARS table from one backup: pkg_backup.restore_backup. Waits until Data Pump finishes.
+app.post("/api/backups/:id/restore", handle(async (req) => {
+  const out = await runPlsql("BEGIN :id := pkg_backup.restore_backup(:backup, :tech); END;", {
+    id: { dir: oracledb.BIND_OUT, type: oracledb.NUMBER }, backup: toNumber(req.params.id), tech: toNumber(req.body.tech_id) });
+  return { backup_id: out.id };
+}));
+// Start the scheduled job now, in the background: pkg_backup.run_job_now.
+app.post("/api/backups/run-job", handle(async () => {
+  await runPlsql("BEGIN pkg_backup.run_job_now; END;");
   return { ok: true };
 }));
 

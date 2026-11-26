@@ -63,7 +63,15 @@ export function describeDueTime(ticket) {
     return "";
   }
 
-  const hoursLeft = (ticket.due_at - now()) / ONE_HOUR;
+  // Live Oracle sends hours_left, worked out with Oracle's clock, so this text
+  // matches the Overdue / At Risk label from fn_sla_status.
+  // The offline copy has no hours_left, so there we use the app's own clock.
+  let hoursLeft;
+  if (typeof ticket.hours_left === "number") {
+    hoursLeft = ticket.hours_left;
+  } else {
+    hoursLeft = (ticket.due_at - now()) / ONE_HOUR;
+  }
   if (hoursLeft >= 0) {
     return "Due in " + formatHours(hoursLeft);
   }

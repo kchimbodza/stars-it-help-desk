@@ -224,4 +224,40 @@ export const api = {
     if (liveMode) return sendToApi("assets/" + assetId + "/return", { notes: notes });
     return sampleDatabase.returnAsset(assetId, notes);
   },
+
+  // Backups (script 10): history, schedule and the scheduler job
+  async loadBackups() {
+    if (liveMode) return getFromApi("backups");
+    return sampleDatabase.backups();
+  },
+
+  // pkg_backup.run_backup -> returns the new backup_id. Waits until the backup is finished.
+  async runBackup(techId) {
+    if (liveMode) {
+      const answer = await sendToApi("backups/run", { tech_id: techId });
+      return answer.backup_id;
+    }
+    return sampleDatabase.runBackup(techId);
+  },
+
+  // pkg_backup.set_schedule
+  async saveBackupSchedule(settings) {
+    if (liveMode) return sendToApi("backups/schedule", settings);
+    return sampleDatabase.saveBackupSchedule(settings);
+  },
+
+  // pkg_backup.restore_backup -> returns the id of the new Restore row. Waits until it is finished.
+  async restoreBackup(backupId, techId) {
+    if (liveMode) {
+      const answer = await sendToApi("backups/" + backupId + "/restore", { tech_id: techId });
+      return answer.backup_id;
+    }
+    return sampleDatabase.restoreBackup(backupId, techId);
+  },
+
+  // pkg_backup.run_job_now: starts the scheduled backup in the background
+  async runBackupJob() {
+    if (liveMode) return sendToApi("backups/run-job");
+    return sampleDatabase.runBackupJob();
+  },
 };

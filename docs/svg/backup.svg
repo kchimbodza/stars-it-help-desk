@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 230" width="880" height="230" role="img" aria-label="Backup and restore: Data Pump exports the STARS tables to a .dmp file, now or on a schedule. Restore imports the file back.">
+<style>
+.bg{fill:#EEF0F2}.card{fill:#FFFFFF}
+.ink{fill:#1E2227}.mute{fill:#626A75}
+.s{fill:none;stroke:#2F8A73;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.o{fill:none;stroke:#E08A2E;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.t{fill:#2F8A73}.or{fill:#E08A2E}
+.lbl{font:600 14px system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.small{font:500 12px system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.code{font:500 12px ui-monospace,Menlo,Consolas,monospace}
+.flow{stroke-dasharray:5 6;animation:d 1.8s linear infinite}
+.back{stroke-dasharray:5 6;animation:d 1.8s linear infinite reverse}
+.pulse{animation:p 3s ease-in-out infinite}
+.hand{transform-origin:438px 46px;transform-box:view-box;animation:r 12s linear infinite}
+@keyframes d{to{stroke-dashoffset:-22}}
+@keyframes p{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes r{to{transform:rotate(360deg)}}
+@media (prefers-color-scheme:dark){.bg{fill:#171B20}.card{fill:#22282F}.ink{fill:#E8EAED}.mute{fill:#A3AAB4}.s{stroke:#7FD1B8}.t{fill:#7FD1B8}.o{stroke:#F2A65A}.or{fill:#F2A65A}}
+@media (prefers-reduced-motion:reduce){.flow,.back,.pulse,.hand{animation:none}}
+</style>
+<rect class="bg" width="880" height="230" rx="22"/>
+
+<!-- STARS tables -->
+<rect class="card" x="40" y="60" width="220" height="100" rx="14"/>
+<g class="s"><ellipse cx="88" cy="88" rx="22" ry="7"/><path d="M66 88v34c0 3.9 9.8 7 22 7s22-3.1 22-7V88M66 105c0 3.9 9.8 7 22 7s22-3.1 22-7"/></g>
+<text class="ink lbl" x="124" y="98">STARS tables</text>
+<text class="mute small" x="124" y="117">every table and row</text>
+<text class="mute small" x="124" y="134">in Oracle (schema KC)</text>
+
+<!-- dump file -->
+<rect class="card" x="610" y="60" width="230" height="100" rx="14"/>
+<g class="s"><path d="M634 80h26l10 10v40h-36z"/><path d="M660 80v10h10"/></g>
+<text class="code ink" x="642" y="114" font-size="9">.dmp</text>
+<text class="ink lbl" x="684" y="98">Backup file</text>
+<text class="mute small" x="684" y="117">in DATA_PUMP_DIR</text>
+<text class="mute small" x="684" y="134">keeps the newest N</text>
+
+<!-- backup arrow -->
+<path class="s flow" d="M268 96H602"/>
+<path class="s" d="M594 90l8 6-8 6"/>
+<text class="ink lbl" x="440" y="88" text-anchor="middle">Back up: Data Pump export</text>
+
+<!-- restore arrow -->
+<path class="o back" d="M602 128H268"/>
+<path class="o" d="M276 122l-8 6 8 6"/>
+<text class="ink lbl" x="440" y="152" text-anchor="middle">Restore: Data Pump import</text>
+<text class="mute small" x="440" y="170" text-anchor="middle">every table back as it was · history kept</text>
+
+<!-- scheduler clock -->
+<circle class="s" cx="438" cy="46" r="14"/>
+<path class="s" d="M438 46v-8"/>
+<path class="s hand" d="M438 46l7 4"/>
+<circle class="t pulse" cx="438" cy="46" r="2"/>
+<text class="mute small" x="460" y="42">now, or nightly</text>
+<text class="mute small" x="460" y="57">DBMS_SCHEDULER</text>
+
+<text class="mute small" x="440" y="206" text-anchor="middle">pkg_backup (script 10) · Manager → Backups</text>
+</svg>
