@@ -96,10 +96,10 @@ Run them in this order. `npm run setup-db` does it for you (see [INSTALL.md](INS
 | `sql/G1_04_PLSQL_Objects.sql` | Functions, procedures, triggers, packages |
 | `sql/G1_05_Complex_Queries.sql` | Report queries |
 | `sql/G1_06_Demo_Tests.sql` | Tests that show each business rule working |
-| `sql/G1_07_Staff_Admin.sql` | `pkg_staff`: add, edit, switch off and delete people (rules R15 to R20) |
+| `sql/G1_07_Staff_Admin.sql` | `pkg_staff`: add, edit, switch off and delete people (rules R21 to R26) |
 | `sql/G1_08_Demo_Manager.sql` | Adds the demo manager account used on the sign-in page (optional) |
-| `sql/G1_09_Asset_Admin.sql` | `pkg_asset_admin`: add, edit and delete devices (rules R21 to R24) |
-| `sql/G1_10_Backup.sql` | `pkg_backup`: back up, schedule and restore with Data Pump and the scheduler (rules R25 to R31) |
+| `sql/G1_09_Asset_Admin.sql` | `pkg_asset_admin`: add, edit and delete devices (rules R27 to R30) |
+| `sql/G1_10_Backup.sql` | `pkg_backup`: back up, schedule and restore with Data Pump and the scheduler (rules R31 to R37) |
 
 ## Where to find things
 

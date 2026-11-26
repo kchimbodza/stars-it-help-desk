@@ -360,7 +360,7 @@ function techHistory(techId) {
     + resolutions.filter((r) => r.tech_id === techId).length;
 }
 
-// The checks that pkg_asset_admin.add_asset and update_asset share (script 09: R21 and R22).
+// The checks that pkg_asset_admin.add_asset and update_asset share (script 09: R27 and R28).
 // Returns the cleaned-up fields to save. assetId is null for a new device.
 function checkDevice(assetId, device) {
   const tag = String(device.asset_tag || "").trim().toUpperCase();
@@ -959,7 +959,7 @@ export const sampleDatabase = {
 
   // ---------- Backups (script 10: pkg_backup) ----------
   // In the copy there is no Data Pump, so a "backup" is a pretend file whose size is the size of the data.
-  // The rules (R25 to R29) are the same as in Oracle.
+  // The rules (R31 to R35) are the same as in Oracle.
 
   // The history, the schedule, and when the pretend scheduler job runs next.
   backups() {
@@ -1057,7 +1057,7 @@ function countSummary() {
     " assets, " + tickets.length + " tickets, " + resolutions.length + " resolutions";
 }
 
-// R25 / R31 and the "Running" row, like the first half of pkg_backup.run_backup.
+// R31 / R37 and the "Running" row, like the first half of pkg_backup.run_backup.
 function startBackup(type, techId) {
   if (backupLog.some((row) => row.status === "Running")) {
     throw oracleError(20501, "A backup or restore is already running. Wait for it to finish, then try again.");
@@ -1073,7 +1073,7 @@ function startBackup(type, techId) {
   return row;
 }
 
-// The second half: mark it Done, then apply R28.
+// The second half: mark it Done, then apply R34.
 function finishBackup(row) {
   row.savedTables = structuredClone(backupTables()); // the pretend .dmp file
   row.file_bytes = JSON.stringify(row.savedTables).length * 3; // roughly what a Data Pump file of this data weighs
@@ -1083,7 +1083,7 @@ function finishBackup(row) {
   removeOldBackups();
 }
 
-// R28: only the newest keep_count backups keep their file.
+// R34: only the newest keep_count backups keep their file.
 function removeOldBackups() {
   const done = backupLog.filter((row) => row.status === "Done" && row.backup_type !== "Restore").reverse();
   done.slice(backupSettings.keep_count).forEach((row) => {

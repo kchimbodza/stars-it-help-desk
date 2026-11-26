@@ -133,7 +133,7 @@ function PersonForm({ data, person, isMe, runAction, onDone }) {
 
   function chooseRole(newRole) {
     setRole(newRole);
-    if (newRole !== "Employee") setDepartment(IT); // rule R16 in pkg_staff
+    if (newRole !== "Employee") setDepartment(IT); // rule R22 in pkg_staff
   }
 
   // The values the package needs, the same for add and edit.
@@ -208,7 +208,7 @@ function PersonForm({ data, person, isMe, runAction, onDone }) {
           <select value={isSupport ? IT : department} disabled={isSupport} onChange={(event) => setDepartment(event.target.value)}>
             {departments.map((name) => <option key={name} value={name}>{name}</option>)}
           </select>
-          {isSupport && <span className="small muted">Technicians and managers work in IT (rule R16).</span>}
+          {isSupport && <span className="small muted">Technicians and managers work in IT (rule R22).</span>}
         </label>
 
         <label>
@@ -251,7 +251,7 @@ function PersonForm({ data, person, isMe, runAction, onDone }) {
         </div>
         {!isNew && isMe && <p className="small muted">This is you. You cannot switch off or delete your own account.</p>}
         {!isNew && !isMe && (
-          <p className="small muted">People with history (tickets, devices or technician work) cannot be deleted. Make them inactive instead (rule R20).</p>
+          <p className="small muted">People with history (tickets, devices or technician work) cannot be deleted. Make them inactive instead (rule R26).</p>
         )}
       </form>
     </Card>

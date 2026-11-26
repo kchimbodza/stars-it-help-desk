@@ -97,14 +97,14 @@ CREATE SEQUENCE seq_backup START WITH 1 INCREMENT BY 1 NOCACHE;
 -- -------------------------------------------------------------
 -- P6: pkg_backup
 -- Business rules:
---   R25  Only one backup can run at a time.
---   R26  Keep between 1 and 30 backups (also ck_backup_keep).
---   R27  A schedule is Off, Daily or Weekly, at an hour from 0 to 23. Weekly needs a day.
---   R28  When there are more backups than the keep count, the oldest files are deleted
+--   R31  Only one backup can run at a time.
+--   R32  Keep between 1 and 30 backups (also ck_backup_keep).
+--   R33  A schedule is Off, Daily or Weekly, at an hour from 0 to 23. Weekly needs a day.
+--   R34  When there are more backups than the keep count, the oldest files are deleted
 --        and their rows are marked Removed. The history row stays.
---   R29  "Run the scheduled job now" only works when a schedule is set.
---   R30  Only a finished backup whose file still exists (status Done) can be restored.
---   R31  Nothing else can run during a restore, and no restore starts while a backup runs (same check as R25).
+--   R35  "Run the scheduled job now" only works when a schedule is set.
+--   R36  Only a finished backup whose file still exists (status Done) can be restored.
+--   R37  Nothing else can run during a restore, and no restore starts while a backup runs (same check as R31).
 --
 -- Important: this package names the STARS tables only inside dynamic SQL (EXECUTE IMMEDIATE).
 -- A restore drops and re-creates those tables. If the package depended on them directly,
@@ -160,7 +160,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_backup AS
     WHEN OTHERS THEN NULL;
   END remove_file;
 
-  -- R28: keep only the newest keep_count backups.
+  -- R34: keep only the newest keep_count backups.
   PROCEDURE remove_old_backups
   IS
     v_keep backup_settings.keep_count%TYPE;
@@ -201,7 +201,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_backup AS
         || count_rows('resolution') || ' resolutions';
   END row_summary;
 
-  -- R25 / R31: stop if a backup or restore is already running.
+  -- R31 / R37: stop if a backup or restore is already running.
   PROCEDURE check_nothing_running
   IS
     v_running NUMBER;
@@ -233,7 +233,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_backup AS
     v_error   VARCHAR2(400);
     v_summary backup_log.row_summary%TYPE;
   BEGIN
-    -- R25: one at a time.
+    -- R31: one at a time.
     check_nothing_running;
 
     -- Write the "Running" row first, so the app can show it while Data Pump works.
@@ -305,11 +305,11 @@ CREATE OR REPLACE PACKAGE BODY pkg_backup AS
     v_test     TIMESTAMP WITH TIME ZONE;
     v_interval VARCHAR2(200);
   BEGIN
-    -- R26
+    -- R32
     IF p_keep IS NULL OR p_keep NOT BETWEEN 1 AND 30 THEN
       RAISE_APPLICATION_ERROR(-20502, 'Keep between 1 and 30 backups.');
     END IF;
-    -- R27
+    -- R33
     IF p_frequency NOT IN ('Off', 'Daily', 'Weekly') OR p_hour IS NULL OR p_hour NOT BETWEEN 0 AND 23 THEN
       RAISE_APPLICATION_ERROR(-20503, 'A schedule is Off, Daily or Weekly, at an hour from 0 to 23.');
     END IF;
@@ -353,7 +353,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_backup AS
         comments        => 'STARS backup (pkg_backup). Change it from the app: Manager -> Backups.');
     END IF;
 
-    -- R28 right away, in case the keep count went down.
+    -- R34 right away, in case the keep count went down.
     remove_old_backups;
   END set_schedule;
 
@@ -362,7 +362,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_backup AS
     v_jobs NUMBER;
   BEGIN
     SELECT COUNT(*) INTO v_jobs FROM user_scheduler_jobs WHERE job_name = c_job_name;
-    -- R29
+    -- R35
     IF v_jobs = 0 THEN
       RAISE_APPLICATION_ERROR(-20504, 'There is no schedule yet. Choose Daily or Weekly and save it first.');
     END IF;
@@ -382,7 +382,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_backup AS
     v_error   VARCHAR2(400);
     v_summary backup_log.row_summary%TYPE;
   BEGIN
-    -- R30: the backup must exist, be a real backup, and still have its file.
+    -- R36: the backup must exist, be a real backup, and still have its file.
     BEGIN
       SELECT * INTO v_source FROM backup_log WHERE backup_id = p_backup_id;
     EXCEPTION
@@ -397,7 +397,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_backup AS
         || v_source.status || '. Only a Done backup still has its file.');
     END IF;
 
-    -- R31
+    -- R37
     check_nothing_running;
 
     v_id := seq_backup.NEXTVAL;
@@ -499,12 +499,12 @@ ORDER BY object_name, object_type;
 -- Back up now:      VARIABLE id NUMBER
 --                   EXEC :id := pkg_backup.run_backup('Manual', 511);
 -- Daily at 02:00:   EXEC pkg_backup.set_schedule('Daily', NULL, 2, 7, 'America/Toronto');
--- R27 blocks:       EXEC pkg_backup.set_schedule('Weekly', NULL, 2, 7, 'UTC');
--- R26 blocks:       EXEC pkg_backup.set_schedule('Daily', NULL, 2, 50, 'UTC');
+-- R33 blocks:       EXEC pkg_backup.set_schedule('Weekly', NULL, 2, 7, 'UTC');
+-- R32 blocks:       EXEC pkg_backup.set_schedule('Daily', NULL, 2, 50, 'UTC');
 -- See the job:      SELECT job_name, repeat_interval, next_run_date FROM user_scheduler_jobs;
 -- Restore:         VARIABLE r NUMBER
 --                   EXEC :r := pkg_backup.restore_backup(1, 511);
--- R30 blocks:       restore a backup whose status is Removed -> ORA-20506
+-- R36 blocks:       restore a backup whose status is Removed -> ORA-20506
 -- A DBA can also restore a copy beside the live data, from inside the container:
 --   impdp system@//localhost:1521/FREEPDB1 directory=DATA_PUMP_DIR dumpfile=<file>.dmp remap_schema=KC:KC_RESTORE
 

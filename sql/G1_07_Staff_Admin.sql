@@ -10,12 +10,12 @@
 -- -------------------------------------------------------------
 -- P4: pkg_staff - add people, give them a support role, switch them on or off
 -- Business rules:
---   R15  Email must be unique and look like an email (also checked by uq_emp_email, ck_emp_email)
---   R16  Technicians and managers must work in Information Technology
---   R17  A technician who still holds active tickets cannot be made inactive
---   R18  Inactive people cannot be given a support role
---   R19  A technician with ticket history cannot go back to Employee (the history needs the TECHNICIAN row)
---   R20  A person with any history cannot be deleted. Make them inactive instead.
+--   R21  Email must be unique and look like an email (also checked by uq_emp_email, ck_emp_email)
+--   R22  Technicians and managers must work in Information Technology
+--   R23  A technician who still holds active tickets cannot be made inactive
+--   R24  Inactive people cannot be given a support role
+--   R25  A technician with ticket history cannot go back to Employee (the history needs the TECHNICIAN row)
+--   R26  A person with any history cannot be deleted. Make them inactive instead.
 -- -------------------------------------------------------------
 CREATE OR REPLACE PACKAGE pkg_staff AS
   -- Adds one person. p_role is 'Employee', 'Technician' or 'Manager'.
@@ -38,7 +38,7 @@ CREATE OR REPLACE PACKAGE pkg_staff AS
     p_active  IN employee.is_active%TYPE
   );
 
-  -- Changes a person's details and role. Same rules as add_person, plus R18 and R19.
+  -- Changes a person's details and role. Same rules as add_person, plus R24 and R25.
   PROCEDURE update_person (
     p_emp_id      IN employee.emp_id%TYPE,
     p_first_name  IN employee.first_name%TYPE,
@@ -51,7 +51,7 @@ CREATE OR REPLACE PACKAGE pkg_staff AS
     p_tech_level  IN technician.tech_level%TYPE  DEFAULT NULL
   );
 
-  -- Deletes a person who has no history at all (R20).
+  -- Deletes a person who has no history at all (R26).
   PROCEDURE delete_person (
     p_emp_id  IN employee.emp_id%TYPE
   );
@@ -86,7 +86,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_staff AS
       RAISE_APPLICATION_ERROR(-20402, 'Role must be Employee, Technician or Manager.');
     END IF;
 
-    -- R15: unique email (friendly message before the UNIQUE constraint fires)
+    -- R21: unique email (friendly message before the UNIQUE constraint fires)
     SELECT COUNT(*) INTO v_count FROM employee WHERE LOWER(email) = v_email;
     IF v_count > 0 THEN
       RAISE_APPLICATION_ERROR(-20403, 'Email ' || v_email || ' is already used by another employee.');
@@ -99,7 +99,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_staff AS
         RAISE_APPLICATION_ERROR(-20404, 'Department "' || p_dept_name || '" not found.');
     END;
 
-    -- R16: support staff must be in IT
+    -- R22: support staff must be in IT
     IF p_role <> 'Employee' AND p_dept_name <> 'Information Technology' THEN
       RAISE_APPLICATION_ERROR(-20405, 'Technicians and managers must be in Information Technology, not ' || p_dept_name || '.');
     END IF;
@@ -155,7 +155,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_staff AS
     END IF;
 
     IF p_active = 'N' THEN
-      -- R17: technician still working on tickets
+      -- R23: technician still working on tickets
       SELECT COUNT(*) INTO v_count
       FROM   ticket_assignment ta
       JOIN   technician tc   ON tc.tech_id = ta.tech_id
@@ -228,7 +228,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_staff AS
       RAISE_APPLICATION_ERROR(-20402, 'Role must be Employee, Technician or Manager.');
     END IF;
 
-    -- R15: the email must not belong to someone else
+    -- R21: the email must not belong to someone else
     SELECT COUNT(*) INTO v_count FROM employee WHERE LOWER(email) = v_email AND emp_id <> p_emp_id;
     IF v_count > 0 THEN
       RAISE_APPLICATION_ERROR(-20403, 'Email ' || v_email || ' is already used by another employee.');
@@ -241,7 +241,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_staff AS
         RAISE_APPLICATION_ERROR(-20404, 'Department "' || p_dept_name || '" not found.');
     END;
 
-    -- R16 and R18
+    -- R22 and R24
     IF p_role <> 'Employee' AND p_dept_name <> 'Information Technology' THEN
       RAISE_APPLICATION_ERROR(-20405, 'Technicians and managers must be in Information Technology, not ' || p_dept_name || '.');
     END IF;
@@ -266,7 +266,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_staff AS
 
     IF p_role = 'Employee' THEN
       IF v_tech_id IS NOT NULL THEN
-        -- R19: keep the TECHNICIAN row if tickets point to it
+        -- R25: keep the TECHNICIAN row if tickets point to it
         IF tech_history(v_tech_id) > 0 THEN
           RAISE_APPLICATION_ERROR(-20407, 'Employee ' || p_emp_id || ' has ticket history as a technician, so the role cannot go back to Employee. Make them inactive instead.');
         END IF;
@@ -327,7 +327,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_staff AS
       WHEN NO_DATA_FOUND THEN v_tech_id := NULL;
     END;
 
-    -- R20: keep people who appear in any history
+    -- R26: keep people who appear in any history
     IF v_tickets + v_loans + v_work > 0 THEN
       RAISE_APPLICATION_ERROR(-20408, 'Employee ' || p_emp_id || ' has history (' || v_tickets || ' ticket(s) raised, ' ||
         v_loans || ' device loan(s), ' || v_work || ' technician record(s)). Make them inactive instead.');
@@ -387,10 +387,10 @@ ORDER BY object_name, object_type;
 --   BEGIN DBMS_OUTPUT.PUT_LINE(pkg_staff.add_person('Test','Person','test.person@starscorp.ca',
 --         'Finance','Analyst','Employee')); END;
 --   /
--- R15 blocks, same email again                      -> ORA-20403
--- R16 blocks, role 'Technician' with dept 'Finance' -> ORA-20405
--- R17 blocks: EXEC pkg_staff.set_active(1014, 'N'); -- Chloe Martin has an active ticket -> ORA-20406
--- R20 blocks: EXEC pkg_staff.delete_person(1001);   -- Aisha Khan raised tickets -> ORA-20408
+-- R21 blocks, same email again                      -> ORA-20403
+-- R22 blocks, role 'Technician' with dept 'Finance' -> ORA-20405
+-- R23 blocks: EXEC pkg_staff.set_active(1014, 'N'); -- Chloe Martin has an active ticket -> ORA-20406
+-- R26 blocks: EXEC pkg_staff.delete_person(1001);   -- Aisha Khan raised tickets -> ORA-20408
 
 -- -------------------------------------------------------------
 -- UNDO (only if you want to remove script 07 again)

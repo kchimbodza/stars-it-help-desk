@@ -182,7 +182,7 @@ export function Backups({ runAction, technicianId }) {
               </button>
               <ul className="small muted backup-notes">
                 <li>Oracle Data Pump (DBMS_DATAPUMP) writes a <code>.dmp</code> file to DATA_PUMP_DIR on the database server.</li>
-                <li>Only one backup runs at a time (rule R25).</li>
+                <li>Only one backup runs at a time (rule R31).</li>
                 <li>To go back to a backup, press <b>Restore</b> on its row. Data Pump import puts every STARS table back as it was (rows added later are gone). The backup history is kept.</li>
               </ul>
             </div>

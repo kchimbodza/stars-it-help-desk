@@ -338,7 +338,7 @@ function DeviceForm({ device, data, runAction, onDone, onDeleted }) {
           )}
         </div>
         {!isNew && (
-          <p className="small muted">Devices with loans or tickets cannot be deleted. Set the status to Retired instead (rule R24).</p>
+          <p className="small muted">Devices with loans or tickets cannot be deleted. Set the status to Retired instead (rule R30).</p>
         )}
       </form>
     </Card>

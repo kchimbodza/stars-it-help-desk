@@ -9,11 +9,11 @@
 -- -------------------------------------------------------------
 -- P5: pkg_asset_admin
 -- Business rules:
---   R21  Asset tag and serial number are required and must be unique (also uq_asset_tag, uq_asset_serial)
---   R22  Warranty cannot end before the purchase date, and cost cannot be negative (also ck_asset_warranty, ck_asset_cost)
---   R23  Status "Assigned" is set only by handing a device out (pkg_asset.assign_asset).
+--   R27  Asset tag and serial number are required and must be unique (also uq_asset_tag, uq_asset_serial)
+--   R28  Warranty cannot end before the purchase date, and cost cannot be negative (also ck_asset_warranty, ck_asset_cost)
+--   R29  Status "Assigned" is set only by handing a device out (pkg_asset.assign_asset).
 --        An assigned device must be returned before its status can change.
---   R24  A device with any history (loans or tickets) cannot be deleted. Set it to Retired instead.
+--   R30  A device with any history (loans or tickets) cannot be deleted. Set it to Retired instead.
 -- Dates come in as text 'YYYY-MM-DD', so the web page and Oracle agree on the day.
 -- -------------------------------------------------------------
 CREATE OR REPLACE PACKAGE pkg_asset_admin AS
@@ -43,7 +43,7 @@ CREATE OR REPLACE PACKAGE pkg_asset_admin AS
     p_status         IN asset.asset_status%TYPE
   );
 
-  -- Deletes a device that has no history (R24).
+  -- Deletes a device that has no history (R30).
   PROCEDURE delete_asset (
     p_asset_id IN asset.asset_id%TYPE
   );
@@ -65,7 +65,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_asset_admin AS
       RAISE_APPLICATION_ERROR(-20414, 'Date "' || p_text || '" is not a valid date. Use YYYY-MM-DD.');
   END to_day;
 
-  -- The checks that add_asset and update_asset share (R21, R22).
+  -- The checks that add_asset and update_asset share (R27, R28).
   -- p_asset_id is NULL for a new device.
   PROCEDURE check_details (
     p_asset_id       IN  asset.asset_id%TYPE,
@@ -179,7 +179,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_asset_admin AS
     check_details(p_asset_id, p_type_name, p_vendor_name, p_asset_tag, p_serial_no,
                   v_bought, p_purchase_cost, v_warranty, v_type_id, v_vendor_id);
 
-    -- R23: "Assigned" comes only from handing the device out
+    -- R29: "Assigned" comes only from handing the device out
     IF p_status = 'Assigned' AND v_old_status <> 'Assigned' THEN
       RAISE_APPLICATION_ERROR(-20416, 'To assign asset ' || p_asset_id || ', hand it out to an employee instead.');
     END IF;
@@ -223,7 +223,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_asset_admin AS
     SELECT COUNT(*) INTO v_loans   FROM asset_assignment WHERE asset_id = p_asset_id;
     SELECT COUNT(*) INTO v_tickets FROM ticket           WHERE asset_id = p_asset_id;
 
-    -- R24: keep devices that appear in any history
+    -- R30: keep devices that appear in any history
     IF v_loans + v_tickets > 0 THEN
       RAISE_APPLICATION_ERROR(-20417, 'Asset ' || p_asset_id || ' has history (' || v_loans || ' loan(s), ' ||
         v_tickets || ' ticket(s)). Set its status to Retired instead.');
@@ -269,9 +269,9 @@ ORDER BY object_name, object_type;
 -- -------------------------------------------------------------
 -- Demo tests. These CHANGE rows, so they are commented out. The app is easier: Manager -> Assets.
 -- -------------------------------------------------------------
--- R24 blocks: EXEC pkg_asset_admin.delete_asset(3001);  -- STR-LT-0001 has loans and tickets -> ORA-20417
--- R23 blocks: change STR-LT-0001 (Assigned) to 'In Repair' -> ORA-20416
--- R21 blocks: add a device with tag STR-LT-0001 again       -> ORA-20412
+-- R30 blocks: EXEC pkg_asset_admin.delete_asset(3001);  -- STR-LT-0001 has loans and tickets -> ORA-20417
+-- R29 blocks: change STR-LT-0001 (Assigned) to 'In Repair' -> ORA-20416
+-- R27 blocks: add a device with tag STR-LT-0001 again       -> ORA-20412
 
 -- -------------------------------------------------------------
 -- UNDO (only if you want to remove script 09 again)
