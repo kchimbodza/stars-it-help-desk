@@ -90,7 +90,7 @@ Run them in this order. `npm run setup-db` does it for you (see [INSTALL.md](INS
 
 | Script | What it does |
 |---|---|
-| `sql/G1_01_Create_Tables_and_Constraints.sql` | 15 tables with keys and checks |
+| `sql/G1_01_Create_Tables_and_Constraints.sql` | 16 tables with keys and checks |
 | `sql/G1_02_Other_Objects.sql` | Sequences, indexes, views, synonyms |
 | `sql/G1_03_Data_Insert.sql` | Sample data |
 | `sql/G1_04_PLSQL_Objects.sql` | Functions, procedures, triggers, packages |
