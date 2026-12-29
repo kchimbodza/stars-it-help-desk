@@ -101,7 +101,7 @@ app.get("/api/recurring", handle(() => runQuery("SELECT * FROM vw_recurring_issu
 app.get("/api/assets", handle(() => runQuery(`
   SELECT a.asset_id, a.asset_tag, a.serial_no, a.model, ty.type_name, v.vendor_name, a.purchase_date, a.purchase_cost,
          a.warranty_end_date, a.asset_status, ty.expected_life_months,
-         aa.emp_id AS holder_emp_id, e.first_name || ' ' || e.last_name AS holder,
+         aa.emp_id AS holder_emp_id, CASE WHEN aa.emp_id IS NOT NULL THEN e.first_name || ' ' || e.last_name END AS holder,
          pkg_asset.warranty_days_left(a.asset_id) AS warranty_days_left,
          (SELECT COUNT(*) FROM ticket t WHERE t.asset_id = a.asset_id) AS ticket_count
   FROM   asset a

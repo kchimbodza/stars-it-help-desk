@@ -132,4 +132,4 @@ Run them in this order. `npm run setup-db` does it for you (see [INSTALL.md](INS
 
 Built by Group 1 (five students) for DAMG 6210 at Northeastern University Toronto. This repository is maintained by Kudzayi Chimbodza.
 
-All people, emails and devices in the data are made up for the course.
+The people, emails and devices in the data are made up for the course, apart from the maintainer's own demo account.
